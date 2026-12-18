@@ -37,6 +37,8 @@ const CATS: Record<CalCategory, { label: string; bn: string; icon: typeof BookOp
 }
 
 const day = (s: string) => new Date(`${s}T00:00:00`)
+const keyOf = (d: Date) =>
+  `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
 const fmt = (s: string) =>
   day(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
 const fmtShort = (s: string) => day(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })
@@ -99,7 +101,7 @@ export default function AcademicCalendarPage() {
       const d = day(e.start)
       const end = day(e.end)
       while (d <= end) {
-        const key = d.toISOString().slice(0, 10)
+        const key = keyOf(d)
         map.set(key, [...(map.get(key) ?? []), e])
         d.setDate(d.getDate() + 1)
       }
@@ -163,7 +165,11 @@ export default function AcademicCalendarPage() {
               type="button"
               role="tab"
               aria-selected={semester === s}
-              onClick={() => setSemester(s)}
+              onClick={() => {
+                setSemester(s)
+                setPicked(null)
+                setMonth(new Date(s === 'Spring 2027' ? 2027 : 2027, s === 'Spring 2027' ? 0 : s === 'Summer 2027' ? 5 : 8, 1))
+              }}
               className={`rounded-full px-5 py-2.5 text-sm font-bold ring-1 transition hover:-translate-y-0.5 active:scale-95 ${
                 semester === s
                   ? 'bg-brand-emerald text-white shadow-lg shadow-brand-emerald/30 ring-brand-emerald'
@@ -276,13 +282,13 @@ export default function AcademicCalendarPage() {
           <aside className="space-y-6">
             <section className="rounded-3xl bg-card p-4 ring-1 ring-line" aria-label="Month view">
               <div className="flex items-center justify-between">
-                <button type="button" aria-label="Previous month" onClick={() => setMonth(new Date(year, mon - 1, 1))} className="rounded-full p-2 ring-1 ring-line transition hover:ring-brand-emerald active:scale-90">
+                <button type="button" aria-label="Previous month" onClick={() => { setMonth(new Date(year, mon - 1, 1)); setPicked(null) }} className="rounded-full p-2 ring-1 ring-line transition hover:ring-brand-emerald active:scale-90">
                   <ChevronLeft className="h-4 w-4" aria-hidden />
                 </button>
                 <h2 className="font-extrabold">
                   {month.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
                 </h2>
-                <button type="button" aria-label="Next month" onClick={() => setMonth(new Date(year, mon + 1, 1))} className="rounded-full p-2 ring-1 ring-line transition hover:ring-brand-emerald active:scale-90">
+                <button type="button" aria-label="Next month" onClick={() => { setMonth(new Date(year, mon + 1, 1)); setPicked(null) }} className="rounded-full p-2 ring-1 ring-line transition hover:ring-brand-emerald active:scale-90">
                   <ChevronRight className="h-4 w-4" aria-hidden />
                 </button>
               </div>
@@ -298,7 +304,7 @@ export default function AcademicCalendarPage() {
                 {Array.from({ length: daysInMonth }, (_, i) => i + 1).map((d) => {
                   const key = `${year}-${String(mon + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`
                   const evs = monthEvents.get(key) ?? []
-                  const isToday = key === today.toISOString().slice(0, 10)
+                  const isToday = key === keyOf(today)
                   return (
                     <button
                       key={key}
