@@ -70,25 +70,6 @@ export default function Header() {
           <span className="text-base font-bold tracking-tight sm:text-lg">GreenDate</span>
         </Link>
         <div className="flex items-center gap-2">
-          {online !== null && (
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1.5 text-xs font-bold ring-1 ring-line" title="People online on GreenDate right now">
-              <span className="gd-pulse-dot h-2 w-2 rounded-full bg-brand-emerald" aria-hidden />
-              {online} <span className="hidden font-semibold text-muted sm:inline">online</span>
-            </span>
-          )}
-          <button
-            type="button"
-            aria-label={sound ? 'Turn sound effects off' : 'Turn sound effects on'}
-            onClick={() => {
-              const next = !sound
-              setSound(next)
-              setSfxEnabled(next)
-              if (next) sfx.pop()
-            }}
-            className="rounded-full p-2.5 ring-1 ring-line transition hover:ring-brand-emerald active:scale-95"
-          >
-            {sound ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4 text-muted" aria-hidden />}
-          </button>
           <ThemeToggle />
           <a
             href="/matching"
@@ -163,9 +144,31 @@ export default function Header() {
                 </div>
               </div>
             ))}
-            <p className="mt-6 px-2 text-xs leading-relaxed text-muted">
-              Strangers Today. Connections Tomorrow. 🌿
-            </p>
+            <div className="mt-6 flex items-center justify-between gap-2 px-2">
+              <p className="text-xs leading-relaxed text-muted">
+                Strangers Today. Connections Tomorrow. 🌿
+                {online !== null && (
+                  <span className="mt-1 flex items-center gap-1.5 font-semibold">
+                    <span className="gd-pulse-dot h-2 w-2 rounded-full bg-brand-emerald" aria-hidden />
+                    {online} online now
+                  </span>
+                )}
+              </p>
+              <button
+                type="button"
+                aria-label={sound ? 'Turn sound effects off' : 'Turn sound effects on'}
+                onClick={() => {
+                  const next = !sound
+                  setSound(next)
+                  setSfxEnabled(next)
+                  if (next) sfx.pop()
+                }}
+                className="flex shrink-0 items-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold ring-1 ring-line transition hover:ring-brand-emerald active:scale-95"
+              >
+                {sound ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4 text-muted" aria-hidden />}
+                {sound ? 'Sound on' : 'Sound off'}
+              </button>
+            </div>
           </div>
           </nav>
           </div>,
