@@ -87,9 +87,9 @@ export default function CgpaPage() {
           </p>
         </div>
 
-        <div className="mt-8 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+        <div className="mt-8 grid min-w-0 gap-4 lg:grid-cols-[1.5fr_1fr]">
           {/* Courses */}
-          <section className="gd-fly-left rounded-[1.75rem] bg-card p-5 ring-1 ring-line">
+          <section className="gd-fly-left min-w-0 rounded-[1.75rem] bg-card p-4 ring-1 ring-line sm:p-5">
             <h2 className="font-extrabold">📚 এই সেমিস্টারের কোর্সগুলো</h2>
             <div className="mt-4 space-y-2.5">
               {courses.map((c, i) => (
@@ -108,7 +108,7 @@ export default function CgpaPage() {
                     value={c.credit}
                     onChange={(e) => update(c.id, { credit: Number(e.target.value) })}
                     aria-label="Credit"
-                    className="rounded-full bg-surface px-3 py-2.5 text-sm font-bold outline-none ring-1 ring-line focus:ring-2 focus:ring-brand-emerald"
+                    className="w-[4.6rem] shrink-0 rounded-full bg-surface px-2 py-2.5 text-sm font-bold outline-none ring-1 ring-line focus:ring-2 focus:ring-brand-emerald"
                   >
                     {[0.5, 1, 1.5, 2, 3, 4].map((v) => (
                       <option key={v} value={v}>{v} cr</option>
@@ -118,7 +118,7 @@ export default function CgpaPage() {
                     value={c.grade}
                     onChange={(e) => { update(c.id, { grade: e.target.value }); sfx.click() }}
                     aria-label="Grade"
-                    className="gd-glow rounded-full bg-surface px-3 py-2.5 text-sm font-extrabold text-brand-emerald outline-none ring-1 ring-brand-emerald/50"
+                    className="gd-glow w-[4.2rem] shrink-0 rounded-full bg-surface px-2 py-2.5 text-sm font-extrabold text-brand-emerald outline-none ring-1 ring-brand-emerald/50"
                   >
                     {GRADES.map((g) => (
                       <option key={g.letter} value={g.letter}>{g.letter}</option>
@@ -180,7 +180,7 @@ export default function CgpaPage() {
           </section>
 
           {/* Result */}
-          <section className="gd-fly-right gd-border-flow relative overflow-hidden rounded-[1.75rem] bg-card p-5 text-center ring-1 ring-line">
+          <section className="gd-fly-right gd-border-flow relative min-w-0 overflow-hidden rounded-[1.75rem] bg-card p-5 text-center ring-1 ring-line">
             <div className="relative mx-auto h-36 w-36">
               <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
                 <circle cx="60" cy="60" r={R} fill="none" strokeWidth="10" className="stroke-line" />
