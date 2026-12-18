@@ -11,6 +11,8 @@ import {
   X,
 } from 'lucide-react'
 import Header from '../components/layout/Header'
+import { useOnlineCount } from '../lib/presence'
+import { sfx } from '../lib/sfx'
 import Footer from '../components/layout/Footer'
 import MascotAvatar from '../components/common/MascotAvatar'
 import type { AnonymousSession } from '../services/auth'
@@ -27,7 +29,13 @@ export default function MatchingPage() {
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
   const [waitSecs, setWaitSecs] = useState(0)
+  const online = useOnlineCount()
   const stateRef = useRef(state)
+  const prevMatch = useRef<string>('')
+  useEffect(() => {
+    if (state.kind === 'ready' && state.match.state === 'matched' && prevMatch.current !== 'matched') sfx.match()
+    if (state.kind === 'ready') prevMatch.current = state.match.state
+  }, [state])
   useEffect(() => {
     stateRef.current = state
   }, [state])
@@ -202,7 +210,7 @@ export default function MatchingPage() {
             </h1>
             <p className="mt-2 inline-flex items-center gap-2 text-sm text-muted">
               <span className="gd-pulse-dot h-2.5 w-2.5 rounded-full bg-brand-emerald" aria-hidden />
-              Anonymous session active · no account, no student ID
+              Anonymous session active · no account, no student ID{online !== null && ` · ${online} online now`}
             </p>
 
             {notice && (
@@ -222,7 +230,7 @@ export default function MatchingPage() {
                   </p>
                   <button
                     type="button"
-                    onClick={() => void findStranger()}
+                    onClick={() => { sfx.pop(); void findStranger() }}
                     disabled={busy}
                     className="mt-5 rounded-full bg-brand-emerald px-7 py-3 font-bold text-white transition hover:bg-brand-forest disabled:opacity-60"
                   >

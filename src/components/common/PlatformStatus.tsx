@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useOnlineCount } from '../../lib/presence'
 import { CircleAlert, CircleCheck, LoaderCircle } from 'lucide-react'
 
 type State =
@@ -13,6 +14,7 @@ type State =
  */
 export default function PlatformStatus() {
   const [state, setState] = useState<State>({ kind: 'checking' })
+  const online = useOnlineCount()
 
   useEffect(() => {
     let cancelled = false
@@ -41,7 +43,7 @@ export default function PlatformStatus() {
         <span className="inline-flex items-center gap-2">
           <span className="gd-pulse-dot h-2.5 w-2.5 rounded-full bg-brand-emerald" aria-hidden />
           Platform online
-          <span className="text-muted">· live counts start with realtime presence</span>
+          <span className="text-muted">· {online === null ? 'counting who is online…' : `${online} ${online === 1 ? 'person' : 'people'} online now`}</span>
         </span>
       )}
       {state.kind === 'setup' && (

@@ -13,9 +13,13 @@ import {
   ShieldCheck,
   Sparkles,
   UserRound,
+  Volume2,
+  VolumeX,
   X,
 } from 'lucide-react'
 import ThemeToggle from '../common/ThemeToggle'
+import { useOnlineCount } from '../../lib/presence'
+import { setSfxEnabled, sfx, sfxEnabled } from '../../lib/sfx'
 
 const MENU = [
   {
@@ -47,6 +51,8 @@ const MENU = [
 
 export default function Header() {
   const [open, setOpen] = useState(false)
+  const [sound, setSound] = useState(sfxEnabled())
+  const online = useOnlineCount()
   const location = useLocation()
 
   useEffect(() => {
@@ -64,6 +70,25 @@ export default function Header() {
           <span className="text-base font-bold tracking-tight sm:text-lg">GreenDate</span>
         </Link>
         <div className="flex items-center gap-2">
+          {online !== null && (
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-card px-2.5 py-1.5 text-xs font-bold ring-1 ring-line" title="People online on GreenDate right now">
+              <span className="gd-pulse-dot h-2 w-2 rounded-full bg-brand-emerald" aria-hidden />
+              {online} <span className="hidden font-semibold text-muted sm:inline">online</span>
+            </span>
+          )}
+          <button
+            type="button"
+            aria-label={sound ? 'Turn sound effects off' : 'Turn sound effects on'}
+            onClick={() => {
+              const next = !sound
+              setSound(next)
+              setSfxEnabled(next)
+              if (next) sfx.pop()
+            }}
+            className="rounded-full p-2.5 ring-1 ring-line transition hover:ring-brand-emerald active:scale-95"
+          >
+            {sound ? <Volume2 className="h-4 w-4" aria-hidden /> : <VolumeX className="h-4 w-4 text-muted" aria-hidden />}
+          </button>
           <ThemeToggle />
           <a
             href="/matching"
@@ -73,7 +98,7 @@ export default function Header() {
           </a>
           <button
             type="button"
-            onClick={() => setOpen(true)}
+            onClick={() => { sfx.pop(); setOpen(true) }}
             aria-label="Open menu"
             aria-expanded={open}
             className="rounded-full p-2.5 ring-1 ring-line transition hover:rotate-3 hover:ring-brand-emerald active:scale-95"

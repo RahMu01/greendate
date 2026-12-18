@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Flag, GraduationCap, Search, Star, X } from 'lucide-react'
 import Header from '../components/layout/Header'
+import { sfx } from '../lib/sfx'
 import Footer from '../components/layout/Footer'
 import { DEPARTMENTS, FACULTY, type Faculty } from '../data/faculty'
 import {
@@ -132,6 +133,7 @@ export default function FacultyReviewsPage() {
       setCourseCode('')
       setReviews(await fetchFacultyReviews(selected.key))
       setStats(await fetchFacultyStats())
+      sfx.success()
       setNotice('ধন্যবাদ! তোমার রিভিউ প্রকাশিত হয়েছে (anonymous).')
     } catch (err) {
       setNotice(err instanceof Error ? err.message : 'Review submit failed.')
@@ -185,7 +187,7 @@ export default function FacultyReviewsPage() {
               <button
                 key={f.key}
                 type="button"
-                onClick={() => void openFaculty(f)}
+                onClick={() => { sfx.pop(); void openFaculty(f) }}
                 style={{ animationDelay: `${Math.min(i, 12) * 45}ms` }}
                 className="gd-fade-up group relative overflow-hidden rounded-3xl bg-card p-4 text-left ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:ring-brand-emerald hover:shadow-2xl hover:shadow-brand-emerald/20 active:scale-95"
               >

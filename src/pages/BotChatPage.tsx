@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Bot, Search, Send } from 'lucide-react'
 import Header from '../components/layout/Header'
+import { sfx } from '../lib/sfx'
 import Footer from '../components/layout/Footer'
 import MascotAvatar from '../components/common/MascotAvatar'
 
@@ -70,12 +71,14 @@ export default function BotChatPage() {
     const body = draft.trim()
     if (!body || typing) return
     setDraft('')
+    sfx.send()
     setMessages((m) => [...m, { id: Date.now(), from: 'me', body, time: now() }])
     setTyping(true)
     const reply = botReply(body, turnRef.current++)
     window.setTimeout(
       () => {
         setTyping(false)
+        sfx.receive()
         setMessages((m) => [...m, { id: Date.now() + 1, from: 'bot', body: reply, time: now() }])
       },
       900 + Math.min(reply.length * 18, 1600),

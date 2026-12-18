@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Ban, Eye, Flag, LoaderCircle, Send, ShieldCheck, SkipForward, UserPlus, X } from 'lucide-react'
 import Header from '../components/layout/Header'
+import { sfx } from '../lib/sfx'
 import MascotAvatar from '../components/common/MascotAvatar'
 import type { AnonymousSession } from '../services/auth'
 import type { PartnerIdentity } from '../services/matching'
@@ -68,10 +69,12 @@ export default function ChatPage() {
         const history = await fetchMessages(roomId)
         if (!cancelled) setMessages(history)
         typingRef.current = subscribeRoom(roomId, session.userId, {
-          onMessage: (message) =>
+          onMessage: (message) => {
+            if (message.sender_id !== session.userId) sfx.receive()
             setMessages((prev) =>
               prev.some((m) => m.id === message.id) ? prev : [...prev, message],
-            ),
+            )
+          },
           onRoomEnded: () => {
             setEnded(true)
             setPartnerTyping(false)
@@ -228,6 +231,7 @@ export default function ChatPage() {
     setNotice(null)
     try {
       const message = await sendMessage(roomId, body)
+      sfx.send()
       setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]))
       setDraft('')
       typingRef.current?.sendTyping(false)
