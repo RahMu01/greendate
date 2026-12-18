@@ -1,5 +1,6 @@
-// GUB faculty directory — official department "Meet Our Faculties" pages
-// (same verified dataset as BhaiyaHelp, collected 2026-12-09). No invented names.
+// GUB faculty directory — official department "Meet Our Faculties" pages.
+// Base dataset collected 2026-12-09; CSE re-verified 2026-12-18 (11 new lecturers added,
+// senior professors kept). No invented names.
 export type Faculty = { key: string; name: string; title: string; dept: string; photo?: string }
 export const DEPARTMENTS = ['CSE','EEE','Textile','SWE','Business','English','Sociology','JMC','Law'] as const
 export const FACULTY: Faculty[] = [
@@ -935,5 +936,71 @@ export const FACULTY: Faculty[] = [
   "name": "Mr. Abdul Awal",
   "title": "Lecturer",
   "dept": "Law"
- }
+ },
+ {
+  "key": "cse-ms-fatema-tuj-johora",
+  "name": "Ms. Fatema-Tuj-Johora",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-mahbubur-rahman",
+  "name": "Mr. Mahbubur Rahman",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-mozdaher-abdul-quader",
+  "name": "Mr. Mozdaher Abdul Quader",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-ms-jarin-tasnim-tonvi",
+  "name": "Ms. Jarin Tasnim Tonvi",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-md-rajibul-palash",
+  "name": "Mr. Md. Rajibul Palash",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-md-zahidul-hasan",
+  "name": "Mr. Md. Zahidul Hasan",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-ms-sagufta-sabah-nakshi",
+  "name": "Ms. Sagufta Sabah Nakshi",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-ms-abida-sultana",
+  "name": "Ms. Abida Sultana",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-abdullah-al-farhad",
+  "name": "Mr. Abdullah Al Farhad",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-mr-sharifur-rahman",
+  "name": "Mr. Sharifur Rahman",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
+ {
+  "key": "cse-ms-sharmin-alam",
+  "name": "Ms. Sharmin Alam",
+  "title": "Lecturer",
+  "dept": "CSE"
+ },
 ]
