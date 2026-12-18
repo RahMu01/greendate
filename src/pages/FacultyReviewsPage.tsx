@@ -195,7 +195,7 @@ export default function FacultyReviewsPage() {
       <Footer />
 
       {selected && (
-        <div className="fixed inset-0 z-30 overflow-y-auto bg-black/60 p-3" role="dialog" aria-modal="true">
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-3" role="dialog" aria-modal="true">
           <div className="mx-auto my-4 w-full max-w-xl rounded-3xl bg-surface p-5 ring-1 ring-line">
             <div className="flex items-start justify-between gap-3">
               <div>

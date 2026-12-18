@@ -30,7 +30,7 @@ export default function Header() {
           </a>
         </div>
       </div>
-      <nav className="flex justify-center gap-5 pb-2.5 text-[13px] font-medium text-muted md:hidden" aria-label="Main mobile">
+      <nav className="flex gap-4 overflow-x-auto whitespace-nowrap px-4 pb-2.5 text-[13px] font-medium text-muted [scrollbar-width:none] md:hidden" aria-label="Main mobile">
         {NAV.map((item) => (
           <a key={item.label} href={item.href} className="transition hover:text-brand-emerald">{item.label}</a>
         ))}
