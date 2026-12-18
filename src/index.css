@@ -54,3 +54,8 @@ body {
   .gd-float, .gd-float-slow, .gd-pulse-dot { animation: none; }
   html { scroll-behavior: auto; }
 }
+@keyframes gd-fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+.gd-fade-up { animation: gd-fade-up .6s ease-out both; }
+@keyframes gd-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.12); } 75% { transform: rotate(8deg) scale(1.12); } }
+.group:hover .gd-wiggle { animation: gd-wiggle .45s ease-in-out; }
+@media (prefers-reduced-motion: reduce) { .gd-fade-up, .group:hover .gd-wiggle { animation: none; } }

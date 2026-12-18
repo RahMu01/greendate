@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  Bot,
+  GraduationCap,
   Eye,
   EyeOff,
   HeartHandshake,
@@ -14,6 +16,16 @@ import Footer from '../components/layout/Footer'
 import MascotArt from '../components/common/MascotArt'
 import PlatformStatus from '../components/common/PlatformStatus'
 import StartChatButton from '../components/matching/StartChatButton'
+
+
+const QUICK = [
+  { icon: MessagesSquare, title: 'Anonymous Chat', bn: 'অপরিচিতের সাথে আড্ডা', href: '/matching', glow: 'hover:shadow-emerald-500/25' },
+  { icon: GraduationCap, title: 'Faculty Review', bn: 'স্যার/ম্যাম কেমন পড়ান?', href: '/faculty-reviews', glow: 'hover:shadow-amber-400/25' },
+  { icon: Bot, title: 'GreenBot', bn: 'কেউ না থাকলে বটের সাথে চ্যাট', href: '/bot', glow: 'hover:shadow-teal-400/25' },
+  { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', glow: 'hover:shadow-rose-400/25' },
+  { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', glow: 'hover:shadow-sky-400/25' },
+  { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', glow: 'hover:shadow-violet-400/25' },
+] as const
 
 const STEPS = [
   {
@@ -124,6 +136,27 @@ export default function LandingPage() {
           </div>
         </section>
 
+
+        {/* Interactive feature buttons */}
+        <section className="mx-auto w-full max-w-6xl px-4 pb-4 pt-2 sm:px-6" aria-label="Explore GreenDate">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+            {QUICK.map((item, i) => (
+              <a
+                key={item.title}
+                href={item.href}
+                style={{ animationDelay: `${i * 80}ms` }}
+                className={`gd-fade-up group rounded-3xl bg-card p-4 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:ring-brand-emerald hover:shadow-xl ${item.glow} active:scale-95`}
+              >
+                <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-emerald/15 text-brand-emerald transition group-hover:bg-brand-emerald group-hover:text-white">
+                  <item.icon className="gd-wiggle h-6 w-6" aria-hidden />
+                </span>
+                <span className="mt-2.5 block text-sm font-bold leading-tight">{item.title}</span>
+                <span className="mt-1 block text-[11px] leading-snug text-muted">{item.bn}</span>
+              </a>
+            ))}
+          </div>
+        </section>
+
         {/* How it works */}
         <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-24 px-4 py-12 sm:px-6">
           <h2 className="text-3xl font-bold tracking-tight">How GreenDate works</h2>
@@ -133,7 +166,7 @@ export default function LandingPage() {
           </p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {STEPS.map((step) => (
-              <article key={step.title} className="rounded-3xl bg-card p-5 ring-1 ring-line">
+              <article key={step.title} className="group rounded-3xl bg-card p-5 ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-brand-emerald hover:shadow-xl hover:shadow-brand-emerald/10">
                 <step.icon className="h-7 w-7 text-brand-emerald" aria-hidden />
                 <h3 className="mt-3 font-semibold">{step.title}</h3>
                 <p className="mt-1.5 text-sm leading-relaxed text-muted">{step.text}</p>
@@ -147,7 +180,7 @@ export default function LandingPage() {
           <h2 className="text-3xl font-bold tracking-tight">Anonymous first. Friends when you are ready.</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2">
             {FEATURES.map((feature) => (
-              <article key={feature.title} className="flex gap-4 rounded-3xl bg-card p-5 ring-1 ring-line">
+              <article key={feature.title} className="group flex gap-4 rounded-3xl bg-card p-5 ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:ring-brand-emerald hover:shadow-xl hover:shadow-brand-emerald/10">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-deep">
                   <feature.icon className="h-5 w-5 text-brand-mint" aria-hidden />
                 </span>

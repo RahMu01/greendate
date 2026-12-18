@@ -1,16 +1,58 @@
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
+import {
+  Bot,
+  GraduationCap,
+  HeartHandshake,
+  Home,
+  Menu,
+  MessagesSquare,
+  ScrollText,
+  ShieldCheck,
+  Sparkles,
+  UserRound,
+  X,
+} from 'lucide-react'
 import ThemeToggle from '../common/ThemeToggle'
 
-const NAV = [
-  { label: 'Home', href: '/#top' },
-  { label: 'How It Works', href: '/#how' },
-  { label: 'Friends', href: '/friends' },
-  { label: 'Faculty', href: '/faculty-reviews' },
-  { label: 'Profile', href: '/profile' },
-  { label: 'Safety', href: '/#safety' },
+const MENU = [
+  {
+    heading: 'Chat',
+    items: [
+      { label: 'Start Chat', desc: 'Meet an anonymous stranger', href: '/matching', icon: MessagesSquare },
+      { label: 'GreenBot', desc: 'Chat with our bot while you wait', href: '/bot', icon: Bot },
+    ],
+  },
+  {
+    heading: 'Explore',
+    items: [
+      { label: 'Faculty Review', desc: '147 GUB teachers, anonymous stars', href: '/faculty-reviews', icon: GraduationCap },
+      { label: 'Friends', desc: 'People you connected with', href: '/friends', icon: HeartHandshake },
+      { label: 'Profile', desc: 'Your mascot & private identity', href: '/profile', icon: UserRound },
+    ],
+  },
+  {
+    heading: 'Learn',
+    items: [
+      { label: 'Home', desc: 'Back to the start', href: '/', icon: Home },
+      { label: 'How It Works', desc: 'The whole journey in 4 steps', href: '/#how', icon: Sparkles },
+      { label: 'Safety', desc: 'Report, block, stay kind', href: '/safety', icon: ShieldCheck },
+      { label: 'Privacy & Terms', desc: 'What we keep and why', href: '/privacy', icon: ScrollText },
+    ],
+  },
 ] as const
 
 export default function Header() {
+  const [open, setOpen] = useState(false)
+  const location = useLocation()
+
+  useEffect(() => {
+    document.body.style.overflow = open ? 'hidden' : ''
+    return () => {
+      document.body.style.overflow = ''
+    }
+  }, [open ])
+
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-surface/90 backdrop-blur">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -18,23 +60,88 @@ export default function Header() {
           <img src="/logo.svg" alt="" className="h-10 w-10 rounded-xl" />
           <span className="text-lg font-bold tracking-tight">GreenDate</span>
         </Link>
-        <nav className="hidden items-center gap-6 text-sm font-medium text-muted md:flex" aria-label="Main">
-          {NAV.map((item) => (
-            <a key={item.label} href={item.href} className="transition hover:text-brand-emerald">{item.label}</a>
-          ))}
-        </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <a href="/matching" className="rounded-full bg-brand-emerald px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-forest">
+          <a
+            href="/matching"
+            className="rounded-full bg-brand-emerald px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-emerald/25 transition hover:-translate-y-0.5 hover:bg-brand-forest active:translate-y-0"
+          >
             Start Chat
           </a>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={open}
+            className="rounded-full p-2.5 ring-1 ring-line transition hover:rotate-3 hover:ring-brand-emerald active:scale-95"
+          >
+            <Menu className="h-5 w-5" aria-hidden />
+          </button>
         </div>
       </div>
-      <nav className="flex gap-4 overflow-x-auto whitespace-nowrap px-4 pb-2.5 text-[13px] font-medium text-muted [scrollbar-width:none] md:hidden" aria-label="Main mobile">
-        {NAV.map((item) => (
-          <a key={item.label} href={item.href} className="transition hover:text-brand-emerald">{item.label}</a>
-        ))}
-      </nav>
+
+      {/* Slide-in menu */}
+      <div
+        className={`fixed inset-0 z-50 transition ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
+        aria-hidden={!open}
+      >
+        <button
+          type="button"
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+        />
+        <nav
+          aria-label="Main menu"
+          className={`absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col overflow-y-auto bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+        >
+          <div className="flex items-center justify-between px-5 py-4">
+            <span className="flex items-center gap-2.5">
+              <img src="/logo.svg" alt="" className="h-9 w-9 rounded-xl" />
+              <span className="font-bold tracking-tight">GreenDate Menu</span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="rounded-full p-2 ring-1 ring-line transition hover:rotate-90 hover:ring-red-400"
+            >
+              <X className="h-5 w-5" aria-hidden />
+            </button>
+          </div>
+          <div className="flex-1 px-4 pb-6">
+            {MENU.map((group, gi) => (
+              <div key={group.heading} className="mt-4">
+                <p className="px-2 text-[11px] font-bold uppercase tracking-widest text-muted">
+                  {group.heading}
+                </p>
+                <div className="mt-2 space-y-1.5">
+                  {group.items.map((item, i) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      style={{ transitionDelay: open ? `${gi * 90 + i * 50}ms` : '0ms' }}
+                      className={`group flex items-center gap-3 rounded-2xl bg-card px-3.5 py-3 ring-1 ring-line transition-all duration-300 hover:-translate-y-0.5 hover:ring-brand-emerald hover:shadow-lg hover:shadow-brand-emerald/10 active:scale-[0.98] ${open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'} ${location.pathname === item.href ? 'ring-brand-emerald' : ''}`}
+                    >
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-emerald/15 text-brand-emerald transition group-hover:scale-110 group-hover:-rotate-6">
+                        <item.icon className="h-5 w-5" aria-hidden />
+                      </span>
+                      <span>
+                        <span className="block font-semibold leading-tight">{item.label}</span>
+                        <span className="block text-xs text-muted">{item.desc}</span>
+                      </span>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            ))}
+            <p className="mt-6 px-2 text-xs leading-relaxed text-muted">
+              Strangers Today. Connections Tomorrow. 🌿
+            </p>
+          </div>
+        </nav>
+      </div>
     </header>
   )
 }
