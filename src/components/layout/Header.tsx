@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import {
   Bot,
@@ -81,8 +82,9 @@ export default function Header() {
       </div>
 
       {/* Slide-in menu (mounted only when open, so it can never peek/overflow) */}
-      {open && (
-      <div className="fixed inset-0 z-50">
+      {open &&
+        createPortal(
+          <div className="fixed inset-0 z-50">
         <button
           type="button"
           aria-label="Close menu"
@@ -138,9 +140,10 @@ export default function Header() {
               Strangers Today. Connections Tomorrow. 🌿
             </p>
           </div>
-        </nav>
-      </div>
-      )}
+          </nav>
+          </div>,
+          document.body,
+        )}
     </header>
   )
 }
