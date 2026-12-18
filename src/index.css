@@ -64,3 +64,10 @@ body {
 @keyframes gd-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .gd-fade-in { animation: gd-fade-in .25s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .gd-slide-in, .gd-fade-in { animation: none; } }
+@keyframes gd-pop-in { 0% { opacity: 0; transform: scale(.7); } 60% { opacity: 1; transform: scale(1.06); } 100% { opacity: 1; transform: scale(1); } }
+.gd-pop-in { animation: gd-pop-in .55s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes gd-letter { 0% { opacity: 0; transform: translateY(26px) rotate(-6deg) scale(.6); } 100% { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
+.gd-letter { animation: gd-letter .5s cubic-bezier(.2,1.4,.4,1) both; }
+@keyframes gd-bounce-in { 0% { opacity: 0; transform: translateY(-34px) scale(.5); } 60% { opacity: 1; transform: translateY(6px) scale(1.15); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+.gd-bounce-in { animation: gd-bounce-in .6s cubic-bezier(.2,1.4,.4,1) both; }
+@media (prefers-reduced-motion: reduce) { .gd-pop-in, .gd-letter, .gd-bounce-in { animation: none; } }

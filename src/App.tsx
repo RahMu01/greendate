@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './contexts/ThemeContext'
 import LandingPage from './pages/LandingPage'
+import WelcomeIntro from './components/common/WelcomeIntro'
 
 const MatchingPage = lazy(() => import('./pages/MatchingPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
@@ -24,6 +25,7 @@ export default function App() {
   return (
     <ThemeProvider>
       <BrowserRouter>
+        <WelcomeIntro />
         <Suspense fallback={<div className="min-h-svh bg-surface" aria-label="Loading" />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />
