@@ -178,7 +178,7 @@ export default function FacultyReviewsPage() {
 
         <p className="mt-3 text-sm text-muted">{filtered.length} faculty</p>
         <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((f) => {
+          {filtered.map((f, i) => {
             const s = stats.get(f.key)
             const avg = s ? (s.avg_teaching + s.avg_friendliness + s.avg_marking) / 3 : 0
             return (
@@ -186,24 +186,36 @@ export default function FacultyReviewsPage() {
                 key={f.key}
                 type="button"
                 onClick={() => void openFaculty(f)}
-                className="rounded-3xl bg-card p-4 text-left ring-1 ring-line transition hover:ring-brand-emerald"
+                style={{ animationDelay: `${Math.min(i, 12) * 45}ms` }}
+                className="gd-fade-up group relative overflow-hidden rounded-3xl bg-card p-4 text-left ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] hover:ring-brand-emerald hover:shadow-2xl hover:shadow-brand-emerald/20 active:scale-95"
               >
-                <span className="flex items-center gap-3">
-                  <FacultyAvatar faculty={f} />
-                  <span>
-                    <span className="block font-bold leading-snug">{f.name}</span>
+                <span aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-brand-emerald/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                <span aria-hidden className="pointer-events-none absolute -right-8 -top-8 h-24 w-24 rounded-full bg-brand-emerald/10 blur-xl transition-all duration-500 group-hover:scale-150 group-hover:bg-brand-emerald/25" />
+                <span className="relative flex items-center gap-3">
+                  <span className="transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3">
+                    <FacultyAvatar faculty={f} />
+                  </span>
+                  <span className="min-w-0">
+                    <span className="block font-bold leading-snug transition-colors group-hover:text-brand-emerald">{f.name}</span>
                     <span className="mt-0.5 block text-xs text-muted">{f.title}</span>
                   </span>
                 </span>
-                <p className="mt-1 inline-block rounded-full bg-brand-emerald/15 px-2 py-0.5 text-[11px] font-bold text-brand-emerald">
-                  {f.dept}
-                </p>
-                <div className="mt-2 flex items-center gap-2 text-sm">
-                  <Stars value={avg} label="Average rating" />
-                  <span className="text-muted">
-                    {s ? `${avg.toFixed(1)} · ${s.review_count} review${s.review_count === 1 ? '' : 's'} · ${s.retake_pct}% আবার নিতে চায়` : 'No reviews yet'}
+                <span className="relative mt-2 flex items-center justify-between">
+                  <span className="inline-block rounded-full bg-brand-emerald/15 px-2.5 py-0.5 text-[11px] font-bold text-brand-emerald ring-1 ring-brand-emerald/25 transition group-hover:bg-brand-emerald group-hover:text-white">
+                    {f.dept}
                   </span>
-                </div>
+                  <span className="text-xs font-bold text-brand-emerald opacity-0 transition-all duration-300 group-hover:opacity-100">
+                    Review দেখো →
+                  </span>
+                </span>
+                <span className="relative mt-2 flex items-center gap-2 text-sm">
+                  <span className="transition-transform duration-300 group-hover:scale-110">
+                    <Stars value={avg} label="Average rating" />
+                  </span>
+                  <span className="text-muted">
+                    {s ? `${avg.toFixed(1)} · ${s.review_count} review${s.review_count === 1 ? '' : 's'} · ${s.retake_pct}% আবার নিতে চায়` : 'No reviews yet · প্রথম রিভিউ দাও'}
+                  </span>
+                </span>
               </button>
             )
           })}

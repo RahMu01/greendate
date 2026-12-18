@@ -1003,4 +1003,10 @@ export const FACULTY: Faculty[] = [
   "title": "Lecturer",
   "dept": "CSE"
  },
+ {
+  "key": "jmc-ms-riya-hasan",
+  "name": "Ms. Riya Hasan",
+  "title": "Officer",
+  "dept": "JMC"
+ }
 ]
