@@ -320,9 +320,9 @@ export default function ChatPage() {
         {state.kind === 'ready' && (
           <>
             <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <MascotAvatar mascot={state.partner.mascot} />
-                <div className="min-w-0 flex-1">
+                <div className="min-w-[140px] flex-1">
                   <p className="truncate font-bold">{state.partner.nickname}</p>
                   <p className="text-xs text-muted">
                     {ended
@@ -332,10 +332,11 @@ export default function ChatPage() {
                         : 'Anonymous stranger · be kind'}
                   </p>
                 </div>
+                <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
                 <button
                   type="button"
                   onClick={() => setShowReveal((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald px-3 py-2 text-sm font-bold text-white transition hover:bg-brand-forest"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald px-2.5 py-1.5 text-[13px] font-bold text-white sm:px-3 sm:py-2 sm:text-sm transition hover:bg-brand-forest"
                 >
                   <Eye className="h-4 w-4" aria-hidden /> Reveal
                 </button>
@@ -343,14 +344,14 @@ export default function ChatPage() {
                   type="button"
                   onClick={() => void addFriend()}
                   disabled={busy}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-line transition hover:ring-brand-emerald disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:px-3 sm:py-2 sm:text-sm ring-1 ring-line transition hover:ring-brand-emerald disabled:opacity-60"
                 >
                   <UserPlus className="h-4 w-4" aria-hidden /> Friend
                 </button>
                 <button
                   type="button"
                   onClick={() => setShowReport((v) => !v)}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-line transition hover:ring-amber-400"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:px-3 sm:py-2 sm:text-sm ring-1 ring-line transition hover:ring-amber-400"
                 >
                   <Flag className="h-4 w-4" aria-hidden /> Report
                 </button>
@@ -358,10 +359,11 @@ export default function ChatPage() {
                   type="button"
                   onClick={() => void block()}
                   disabled={busy}
-                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-red-400 ring-1 ring-line transition hover:ring-red-400 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[13px] font-semibold sm:px-3 sm:py-2 sm:text-sm text-red-400 ring-1 ring-line transition hover:ring-red-400 disabled:opacity-60"
                 >
                   <Ban className="h-4 w-4" aria-hidden /> Block
                 </button>
+                </div>
               </div>
               {showReport && (
                 <div className="mt-3 rounded-2xl bg-card p-3 ring-1 ring-line">
