@@ -1,0 +1,41 @@
+import { lazy, Suspense } from 'react'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { ThemeProvider } from './contexts/ThemeContext'
+import LandingPage from './pages/LandingPage'
+
+const MatchingPage = lazy(() => import('./pages/MatchingPage'))
+const ChatPage = lazy(() => import('./pages/ChatPage'))
+const FriendsPage = lazy(() => import('./pages/FriendsPage'))
+const ProfilePage = lazy(() => import('./pages/ProfilePage'))
+const AdminPage = lazy(() => import('./pages/AdminPage'))
+const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
+const SafetyPage = lazy(() => import('./pages/SafetyPage'))
+const TermsPage = lazy(() => import('./pages/TermsPage'))
+const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
+
+/**
+ * Route map grows phase by phase (see README roadmap):
+ * /friends, /profile, /admin arrive with Phases 7-8.
+ */
+export default function App() {
+  return (
+    <ThemeProvider>
+      <BrowserRouter>
+        <Suspense fallback={<div className="min-h-svh bg-surface" aria-label="Loading" />}>
+          <Routes>
+            <Route path="/" element={<LandingPage />} />
+            <Route path="/matching" element={<MatchingPage />} />
+            <Route path="/chat/:roomId" element={<ChatPage />} />
+            <Route path="/friends" element={<FriendsPage />} />
+            <Route path="/profile" element={<ProfilePage />} />
+            <Route path="/admin" element={<AdminPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/safety" element={<SafetyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="*" element={<NotFoundPage />} />
+          </Routes>
+        </Suspense>
+      </BrowserRouter>
+    </ThemeProvider>
+  )
+}

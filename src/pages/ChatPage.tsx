@@ -1,0 +1,590 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Ban, Eye, Flag, LoaderCircle, Send, ShieldCheck, SkipForward, UserPlus, X } from 'lucide-react'
+import Header from '../components/layout/Header'
+import MascotAvatar from '../components/common/MascotAvatar'
+import type { AnonymousSession } from '../services/auth'
+import type { PartnerIdentity } from '../services/matching'
+import {
+  REPORT_REASONS,
+  blockPartner,
+  fetchMessages,
+  reportPartner,
+  sendMessage,
+  subscribeRoom,
+  type ChatMessage,
+} from '../services/chat'
+import { IDENTITY_FIELDS, type IdentityProfile, type RevealState } from '../services/reveal'
+
+type State =
+  | { kind: 'loading' }
+  | { kind: 'ready'; session: AnonymousSession; partner: PartnerIdentity }
+  | { kind: 'denied'; message: string }
+
+function timeLabel(iso: string): string {
+  return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+}
+
+export default function ChatPage() {
+  const { roomId = '' } = useParams()
+  const navigate = useNavigate()
+  const [state, setState] = useState<State>({ kind: 'loading' })
+  const [messages, setMessages] = useState<ChatMessage[]>([])
+  const [draft, setDraft] = useState('')
+  const [ended, setEnded] = useState(false)
+  const [partnerTyping, setPartnerTyping] = useState(false)
+  const [notice, setNotice] = useState<string | null>(null)
+  const [showReport, setShowReport] = useState(false)
+  const [showReveal, setShowReveal] = useState(false)
+  const [reveal, setReveal] = useState<RevealState | null>(null)
+  const [myProfile, setMyProfile] = useState<IdentityProfile>({})
+  const [chosenFields, setChosenFields] = useState<string[]>([])
+  const [busy, setBusy] = useState(false)
+  const typingRef = useRef<{ sendTyping: (t: boolean) => void; unsubscribe: () => void } | null>(null)
+  const typingTimer = useRef<number | null>(null)
+  const bottomRef = useRef<HTMLDivElement | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    void (async () => {
+      try {
+        const { ensureAnonymousSession } = await import('../services/auth')
+        const matching = await import('../services/matching')
+        const session = await ensureAnonymousSession()
+        await matching.registerSession(session.identity)
+        const match = await matching.getMatchStatus()
+        if (cancelled) return
+        if (match.state !== 'matched' || match.room_id !== roomId) {
+          setState({
+            kind: 'denied',
+            message:
+              match.state === 'ended'
+                ? 'This conversation has ended.'
+                : 'This room is not yours, or the match is no longer active.',
+          })
+          return
+        }
+        setState({ kind: 'ready', session, partner: match.partner })
+        const history = await fetchMessages(roomId)
+        if (!cancelled) setMessages(history)
+        typingRef.current = subscribeRoom(roomId, session.userId, {
+          onMessage: (message) =>
+            setMessages((prev) =>
+              prev.some((m) => m.id === message.id) ? prev : [...prev, message],
+            ),
+          onRoomEnded: () => {
+            setEnded(true)
+            setPartnerTyping(false)
+          },
+          onTyping: (typing) => setPartnerTyping(typing),
+        })
+      } catch (err) {
+        if (!cancelled) {
+          setState({
+            kind: 'denied',
+            message: err instanceof Error ? err.message : 'Could not open this chat.',
+          })
+        }
+      }
+    })()
+    return () => {
+      cancelled = true
+      typingRef.current?.unsubscribe()
+      typingRef.current = null
+    }
+  }, [roomId])
+
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' })
+  }, [messages, partnerTyping])
+
+  useEffect(() => {
+    if (state.kind !== 'ready') return
+    let cancelled = false
+    const refresh = () => {
+      void import('../services/reveal')
+        .then(async (r) => {
+          const [revealState, profile] = await Promise.all([
+            r.getRevealState(roomId),
+            r.getMyIdentityProfile(),
+          ])
+          if (!cancelled) {
+            setReveal(revealState)
+            setMyProfile(profile)
+          }
+        })
+        .catch(() => undefined)
+    }
+    refresh()
+    const poll = window.setInterval(refresh, 4000)
+    return () => {
+      cancelled = true
+      window.clearInterval(poll)
+    }
+  }, [state.kind, roomId])
+
+  async function sendRevealRequest() {
+    if (chosenFields.length === 0) {
+      setNotice('Choose at least one field to share.')
+      return
+    }
+    setBusy(true)
+    try {
+      const r = await import('../services/reveal')
+      await r.requestReveal(roomId, chosenFields)
+      setReveal(await r.getRevealState(roomId))
+      setNotice('Reveal request sent. The stranger sees your chosen fields only if they accept.')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Reveal request failed.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function respondReveal(accept: boolean) {
+    if (!reveal?.partner_request) return
+    setBusy(true)
+    try {
+      const r = await import('../services/reveal')
+      await r.respondReveal(reveal.partner_request.id, accept)
+      setReveal(await r.getRevealState(roomId))
+      setNotice(accept
+        ? 'You accepted. Their shared fields are shown below — yours stay private.'
+        : 'You declined. Nothing was shared.')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not respond.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function revokeReveal() {
+    setBusy(true)
+    try {
+      const r = await import('../services/reveal')
+      await r.revokeReveal(roomId)
+      setReveal(await r.getRevealState(roomId))
+      setNotice('Your reveal is revoked. Your fields are hidden again.')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not revoke.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  async function addFriend() {
+    setBusy(true)
+    try {
+      const f = await import('../services/friends')
+      const result = await f.requestFriend(roomId)
+      setNotice(result.status === 'accepted'
+        ? 'You are now friends! See them on the Friends page.'
+        : result.status === 'already_friends'
+          ? 'You are already friends.'
+          : 'Friend request sent. It completes when they accept.')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Friend request failed.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  // Safety net: poll messages too, so delivery still works if the
+  // realtime socket drops (mobile networks, proxies).
+  useEffect(() => {
+    if (state.kind !== 'ready' || ended) return
+    const poll = window.setInterval(() => {
+      void fetchMessages(roomId)
+        .then((history) =>
+          setMessages((prev) => {
+            const known = new Set(prev.map((m) => m.id))
+            const fresh = history.filter((m) => !known.has(m.id))
+            return fresh.length ? [...prev, ...fresh] : prev
+          }),
+        )
+        .catch(() => undefined)
+    }, 3000)
+    return () => window.clearInterval(poll)
+  }, [state.kind, ended, roomId])
+
+  // Safety net: poll match status in case a realtime event is missed.
+  useEffect(() => {
+    if (state.kind !== 'ready' || ended) return
+    const poll = window.setInterval(() => {
+      void import('../services/matching')
+        .then((m) => m.getMatchStatus())
+        .then((match) => {
+          if (match.state !== 'matched' || match.room_id !== roomId) setEnded(true)
+        })
+        .catch(() => undefined)
+    }, 5000)
+    return () => window.clearInterval(poll)
+  }, [state.kind, ended, roomId])
+
+  async function send() {
+    const body = draft.trim()
+    if (!body || ended || busy) return
+    setBusy(true)
+    setNotice(null)
+    try {
+      const message = await sendMessage(roomId, body)
+      setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]))
+      setDraft('')
+      typingRef.current?.sendTyping(false)
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Message could not be sent.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  function onDraftChange(value: string) {
+    setDraft(value.slice(0, 1000))
+    typingRef.current?.sendTyping(value.trim().length > 0)
+    if (typingTimer.current) window.clearTimeout(typingTimer.current)
+    typingTimer.current = window.setTimeout(() => typingRef.current?.sendTyping(false), 2500)
+  }
+
+  async function next() {
+    setBusy(true)
+    try {
+      const matching = await import('../services/matching')
+      await matching.nextStranger(roomId)
+      navigate('/matching')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not find the next stranger.')
+      setBusy(false)
+    }
+  }
+
+  async function disconnect() {
+    setBusy(true)
+    try {
+      const matching = await import('../services/matching')
+      await matching.leaveRoom(roomId)
+      navigate('/matching')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not disconnect.')
+      setBusy(false)
+    }
+  }
+
+  async function block() {
+    setBusy(true)
+    try {
+      await blockPartner(roomId)
+      navigate('/matching')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Could not block this stranger.')
+      setBusy(false)
+    }
+  }
+
+  async function report(reason: string) {
+    setBusy(true)
+    try {
+      await reportPartner(roomId, reason)
+      setShowReport(false)
+      setNotice('Report sent. Thank you — a moderator will review it. You can block or disconnect anytime.')
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Report could not be sent.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return (
+    <div className="flex min-h-svh flex-col bg-surface text-ink">
+      <Header />
+      <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 pb-6">
+        {state.kind === 'loading' && (
+          <div className="flex flex-1 items-center justify-center gap-3 text-muted">
+            <LoaderCircle className="h-6 w-6 animate-spin" aria-hidden /> Opening your chat…
+          </div>
+        )}
+
+        {state.kind === 'denied' && (
+          <div className="flex flex-1 flex-col items-center justify-center text-center">
+            <ShieldCheck className="h-10 w-10 text-brand-emerald" aria-hidden />
+            <h1 className="mt-4 text-xl font-bold">Chat unavailable</h1>
+            <p className="mt-2 max-w-sm text-sm text-muted">{state.message}</p>
+            <Link
+              to="/matching"
+              className="mt-6 rounded-full bg-brand-emerald px-7 py-3 font-bold text-white transition hover:bg-brand-forest"
+            >
+              FIND A STRANGER
+            </Link>
+          </div>
+        )}
+
+        {state.kind === 'ready' && (
+          <>
+            <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
+              <div className="flex items-center gap-3">
+                <MascotAvatar mascot={state.partner.mascot} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold">{state.partner.nickname}</p>
+                  <p className="text-xs text-muted">
+                    {ended
+                      ? 'Conversation ended'
+                      : partnerTyping
+                        ? 'typing…'
+                        : 'Anonymous stranger · be kind'}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowReveal((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald px-3 py-2 text-sm font-bold text-white transition hover:bg-brand-forest"
+                >
+                  <Eye className="h-4 w-4" aria-hidden /> Reveal
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void addFriend()}
+                  disabled={busy}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-line transition hover:ring-brand-emerald disabled:opacity-60"
+                >
+                  <UserPlus className="h-4 w-4" aria-hidden /> Friend
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setShowReport((v) => !v)}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold ring-1 ring-line transition hover:ring-amber-400"
+                >
+                  <Flag className="h-4 w-4" aria-hidden /> Report
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void block()}
+                  disabled={busy}
+                  className="inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-sm font-semibold text-red-400 ring-1 ring-line transition hover:ring-red-400 disabled:opacity-60"
+                >
+                  <Ban className="h-4 w-4" aria-hidden /> Block
+                </button>
+              </div>
+              {showReport && (
+                <div className="mt-3 rounded-2xl bg-card p-3 ring-1 ring-line">
+                  <p className="text-sm font-semibold">Why are you reporting this stranger?</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {REPORT_REASONS.map((reason) => (
+                      <button
+                        key={reason.id}
+                        type="button"
+                        disabled={busy}
+                        onClick={() => void report(reason.id)}
+                        className="rounded-full bg-surface px-3.5 py-1.5 text-sm font-medium ring-1 ring-line transition hover:ring-amber-400 disabled:opacity-60"
+                      >
+                        {reason.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-2 text-xs text-muted">
+                    One report never auto-bans anyone. Reports are reviewed by a moderator.
+                  </p>
+                </div>
+              )}
+            </div>
+
+            {showReveal && (
+              <div className="mt-3 rounded-3xl bg-card p-4 ring-1 ring-line">
+                <p className="font-bold">Reveal identity</p>
+                <p className="mt-1 text-sm text-muted">
+                  You choose exact fields. The stranger sees them only if they accept.
+                  Accepting their reveal never reveals yours.
+                </p>
+                {reveal?.partner_request?.status === 'pending' && (
+                  <div className="mt-3 rounded-2xl bg-surface p-3 ring-1 ring-line">
+                    <p className="text-sm font-semibold">
+                      {state.partner.nickname} wants to reveal:{' '}
+                      {reveal.partner_request.shared_fields
+                        .map((f) => IDENTITY_FIELDS.find((x) => x.id === f)?.label ?? f)
+                        .join(', ')}
+                    </p>
+                    <div className="mt-2 flex gap-2">
+                      <button type="button" disabled={busy} onClick={() => void respondReveal(true)}
+                        className="rounded-full bg-brand-emerald px-4 py-2 text-sm font-bold text-white hover:bg-brand-forest disabled:opacity-60">
+                        Accept & view
+                      </button>
+                      <button type="button" disabled={busy} onClick={() => void respondReveal(false)}
+                        className="rounded-full px-4 py-2 text-sm font-semibold ring-1 ring-line hover:ring-red-400 disabled:opacity-60">
+                        Decline
+                      </button>
+                    </div>
+                  </div>
+                )}
+                {reveal?.partner_fields && (
+                  <div className="mt-3 rounded-2xl bg-brand-emerald/10 p-3 ring-1 ring-brand-emerald/40">
+                    <p className="text-sm font-bold">{state.partner.nickname} revealed:</p>
+                    <ul className="mt-1.5 space-y-1 text-sm">
+                      {IDENTITY_FIELDS.filter((f) => reveal.partner_fields?.[f.id]).map((f) => (
+                        <li key={f.id}>
+                          <span className="text-muted">{f.label}: </span>
+                          <span className="font-semibold">{reveal.partner_fields?.[f.id]}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+                {reveal?.my_request?.status === 'accepted' ? (
+                  <div className="mt-3 flex flex-wrap items-center gap-2">
+                    <p className="text-sm text-muted">
+                      They accepted — your chosen fields are visible to them.
+                    </p>
+                    <button type="button" disabled={busy} onClick={() => void revokeReveal()}
+                      className="rounded-full px-4 py-2 text-sm font-semibold text-red-400 ring-1 ring-line hover:ring-red-400 disabled:opacity-60">
+                      Revoke my reveal
+                    </button>
+                  </div>
+                ) : (
+                  <>
+                    <div className="mt-3 flex flex-wrap gap-2">
+                      {IDENTITY_FIELDS.map((field) => {
+                        const filled = Boolean(myProfile[field.id])
+                        const chosen = chosenFields.includes(field.id)
+                        return (
+                          <button key={field.id} type="button" disabled={!filled}
+                            onClick={() => setChosenFields((prev) =>
+                              chosen ? prev.filter((x) => x !== field.id) : [...prev, field.id])}
+                            className={`rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition disabled:opacity-40 ${
+                              chosen
+                                ? 'bg-brand-emerald text-white ring-brand-emerald'
+                                : 'bg-surface ring-line hover:ring-brand-emerald'
+                            }`}>
+                            {field.label}{filled ? '' : ' (empty)'}
+                          </button>
+                        )
+                      })}
+                    </div>
+                    {Object.keys(myProfile).length === 0 && (
+                      <p className="mt-2 text-sm text-muted">
+                        Your identity profile is empty. Fill it privately on the{' '}
+                        <Link to="/profile" className="font-semibold text-brand-emerald underline">Profile page</Link>{' '}
+                        first — nothing is shared until you send a reveal here.
+                      </p>
+                    )}
+                    <button type="button" disabled={busy || chosenFields.length === 0}
+                      onClick={() => void sendRevealRequest()}
+                      className="mt-3 rounded-full bg-brand-emerald px-5 py-2.5 text-sm font-bold text-white hover:bg-brand-forest disabled:opacity-50">
+                      {reveal?.my_request?.status === 'pending'
+                        ? 'Update reveal request'
+                        : 'Send reveal request'}
+                    </button>
+                    {reveal?.my_request?.status === 'pending' && (
+                      <p className="mt-2 text-sm text-muted">Waiting for the stranger to accept…</p>
+                    )}
+                    {reveal?.my_request?.status === 'declined' && (
+                      <p className="mt-2 text-sm text-muted">They declined your last reveal. Nothing was shared.</p>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
+
+            <div className="flex-1 space-y-3 py-5" aria-live="polite">
+              <p className="mx-auto max-w-sm rounded-2xl bg-card px-4 py-3 text-center text-xs text-muted ring-1 ring-line">
+                You are chatting anonymously as {state.session.identity.nickname}. Never share
+                passwords, OTPs or money details with a stranger.
+              </p>
+              {messages.map((message) => {
+                const mine = message.sender_id === state.session.userId
+                return (
+                  <div key={message.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
+                    <div
+                      className={`max-w-[80%] rounded-3xl px-4 py-2.5 ${
+                        mine
+                          ? 'rounded-br-md bg-brand-emerald text-white'
+                          : 'rounded-bl-md bg-card ring-1 ring-line'
+                      }`}
+                    >
+                      {/* Text only — never raw HTML, so scripts/links cannot inject. */}
+                      <p className="whitespace-pre-wrap break-words text-[15px]">{message.body}</p>
+                      <p className={`mt-1 text-right text-[11px] ${mine ? 'text-white/70' : 'text-muted'}`}>
+                        {timeLabel(message.created_at)}
+                      </p>
+                    </div>
+                  </div>
+                )
+              })}
+              {partnerTyping && !ended && (
+                <p className="text-sm text-muted">{state.partner.nickname} is typing…</p>
+              )}
+              {ended && (
+                <div className="mx-auto max-w-sm rounded-2xl bg-card px-4 py-4 text-center ring-1 ring-line">
+                  <p className="font-semibold">That conversation ended</p>
+                  <p className="mt-1 text-sm text-muted">
+                    You will not be rematched with the same person right away.
+                  </p>
+                  <Link
+                    to="/matching"
+                    className="mt-4 inline-block rounded-full bg-brand-emerald px-6 py-2.5 font-bold text-white transition hover:bg-brand-forest"
+                  >
+                    FIND A NEW STRANGER
+                  </Link>
+                </div>
+              )}
+              <div ref={bottomRef} />
+            </div>
+
+            {notice && (
+              <p className="mb-3 rounded-2xl bg-card px-4 py-3 text-sm ring-1 ring-line" role="status">
+                {notice}
+              </p>
+            )}
+
+            <div className="sticky bottom-0 bg-surface pb-2 pt-2">
+              <div className="flex items-end gap-2">
+                <label className="sr-only" htmlFor="greendate-message">
+                  Message
+                </label>
+                <textarea
+                  id="greendate-message"
+                  value={draft}
+                  disabled={ended}
+                  rows={1}
+                  maxLength={1000}
+                  placeholder={ended ? 'Conversation ended' : 'Say hello…'}
+                  onChange={(e) => onDraftChange(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault()
+                      void send()
+                    }
+                  }}
+                  className="max-h-32 flex-1 resize-none rounded-3xl bg-card px-4 py-3 text-[15px] ring-1 ring-line outline-none placeholder:text-muted focus:ring-brand-emerald disabled:opacity-60"
+                />
+                <button
+                  type="button"
+                  onClick={() => void send()}
+                  disabled={ended || busy || draft.trim().length === 0}
+                  aria-label="Send message"
+                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest disabled:opacity-50"
+                >
+                  <Send className="h-5 w-5" aria-hidden />
+                </button>
+              </div>
+              <div className="mt-3 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => void next()}
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 font-semibold ring-1 ring-line transition hover:ring-brand-emerald disabled:opacity-60"
+                >
+                  <SkipForward className="h-4 w-4" aria-hidden /> Next stranger
+                </button>
+                <button
+                  type="button"
+                  onClick={() => void disconnect()}
+                  disabled={busy}
+                  className="inline-flex items-center gap-2 rounded-full bg-card px-5 py-2.5 font-semibold text-red-400 ring-1 ring-line transition hover:ring-red-400 disabled:opacity-60"
+                >
+                  <X className="h-4 w-4" aria-hidden /> Disconnect
+                </button>
+              </div>
+            </div>
+          </>
+        )}
+      </main>
+    </div>
+  )
+}
