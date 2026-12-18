@@ -38,7 +38,7 @@ function Stars({ value, onChange, label }: { value: number; onChange?: (v: numbe
 function FacultyAvatar({ faculty, size = 'md' }: { faculty: Faculty; size?: 'md' | 'lg' }) {
   const [failed, setFailed] = useState(false)
   const cls = size === 'lg' ? 'h-16 w-16 text-lg' : 'h-12 w-12 text-sm'
-  const initials = faculty.name.replace(/^(Mr|Ms|Mrs|Dr|Prof|Professor)\.?\s+/gi, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
+  const initials = faculty.name.split(' ').map((w) => w.replace(/[^A-Za-z]/g, '')).filter((w) => w && !/^(mr|ms|mrs|dr|prof|professor|md|most|mst)$/i.test(w)).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
   if (faculty.photo && !failed) {
     return <img src={faculty.photo} alt="" loading="lazy" onError={() => setFailed(true)} className={`${cls} shrink-0 rounded-full object-cover ring-2 ring-brand-emerald/40`} />
   }
