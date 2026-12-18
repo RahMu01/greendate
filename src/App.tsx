@@ -8,6 +8,7 @@ const ChatPage = lazy(() => import('./pages/ChatPage'))
 const BotChatPage = lazy(() => import('./pages/BotChatPage'))
 const FriendsPage = lazy(() => import('./pages/FriendsPage'))
 const FacultyReviewsPage = lazy(() => import('./pages/FacultyReviewsPage'))
+const AcademicCalendarPage = lazy(() => import('./pages/AcademicCalendarPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
@@ -31,6 +32,7 @@ export default function App() {
             <Route path="/bot" element={<BotChatPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/faculty-reviews" element={<FacultyReviewsPage />} />
+            <Route path="/academic-calendar" element={<AcademicCalendarPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

@@ -1,6 +1,7 @@
 import {
   ArrowRight,
   Bot,
+  CalendarDays,
   GraduationCap,
   Eye,
   EyeOff,
@@ -155,6 +156,17 @@ export default function LandingPage() {
               </a>
             ))}
           </div>
+
+          <a href="/academic-calendar" className="gd-fade-up group mt-3 flex items-center gap-4 rounded-3xl bg-brand-deep p-4 text-white ring-1 ring-line transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-emerald/25 active:scale-[0.99] sm:p-5">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/15 transition group-hover:scale-110 group-hover:-rotate-6">
+              <CalendarDays className="gd-wiggle h-6 w-6 text-brand-mint" aria-hidden />
+            </span>
+            <span className="flex-1">
+              <span className="block font-extrabold">Academic Calendar 2027 📅</span>
+              <span className="block text-sm text-emerald-50/85">ক্লাস কবে শুরু, মিড-টার্ম, ফাইনাল, ছুটি — countdown সহ সব তারিখ</span>
+            </span>
+            <ArrowRight className="h-5 w-5 shrink-0 transition group-hover:translate-x-1.5" aria-hidden />
+          </a>
         </section>
 
         {/* How it works */}
