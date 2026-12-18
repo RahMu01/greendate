@@ -71,6 +71,30 @@ export default function Header() {
           <img src="/logo.svg" alt="" className="h-10 w-10 rounded-xl" />
           <span className="text-base font-bold tracking-tight sm:text-lg">GreenDate</span>
         </Link>
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {[
+            ['Home', '/'],
+            ['Explore', '/faculty-reviews'],
+            ['FacultyBook', '/faculty-directory'],
+            ['Calendar', '/academic-calendar'],
+            ['GreenBot', '/bot'],
+            ['Friends', '/friends'],
+          ].map(([label, href]) => {
+            const active = href === '/' ? location.pathname === '/' : location.pathname.startsWith(href)
+            return (
+              <a
+                key={href}
+                href={href}
+                onClick={() => sfx.click()}
+                className={`rounded-full px-3.5 py-2 text-sm font-bold transition hover:-translate-y-0.5 hover:text-brand-emerald active:scale-95 ${
+                  active ? 'bg-brand-emerald/15 text-brand-emerald ring-1 ring-brand-emerald/30' : 'text-muted'
+                }`}
+              >
+                {label}
+              </a>
+            )
+          })}
+        </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
