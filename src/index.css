@@ -59,3 +59,8 @@ body {
 @keyframes gd-wiggle { 0%,100% { transform: rotate(0); } 25% { transform: rotate(-8deg) scale(1.12); } 75% { transform: rotate(8deg) scale(1.12); } }
 .group:hover .gd-wiggle { animation: gd-wiggle .45s ease-in-out; }
 @media (prefers-reduced-motion: reduce) { .gd-fade-up, .group:hover .gd-wiggle { animation: none; } }
+@keyframes gd-slide-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
+.gd-slide-in { animation: gd-slide-in .3s ease-out both; }
+@keyframes gd-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.gd-fade-in { animation: gd-fade-in .25s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .gd-slide-in, .gd-fade-in { animation: none; } }

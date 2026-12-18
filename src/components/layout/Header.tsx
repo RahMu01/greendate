@@ -58,13 +58,13 @@ export default function Header() {
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         <Link to="/" className="flex items-center gap-2.5" aria-label="GreenDate home">
           <img src="/logo.svg" alt="" className="h-10 w-10 rounded-xl" />
-          <span className="text-lg font-bold tracking-tight">GreenDate</span>
+          <span className="text-base font-bold tracking-tight sm:text-lg">GreenDate</span>
         </Link>
         <div className="flex items-center gap-2">
           <ThemeToggle />
           <a
             href="/matching"
-            className="rounded-full bg-brand-emerald px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-emerald/25 transition hover:-translate-y-0.5 hover:bg-brand-forest active:translate-y-0"
+            className="whitespace-nowrap rounded-full bg-brand-emerald px-3 py-2 text-sm font-semibold text-white shadow-lg sm:px-4 shadow-brand-emerald/25 transition hover:-translate-y-0.5 hover:bg-brand-forest active:translate-y-0"
           >
             Start Chat
           </a>
@@ -80,20 +80,18 @@ export default function Header() {
         </div>
       </div>
 
-      {/* Slide-in menu */}
-      <div
-        className={`fixed inset-0 z-50 transition ${open ? 'pointer-events-auto' : 'pointer-events-none'}`}
-        aria-hidden={!open}
-      >
+      {/* Slide-in menu (mounted only when open, so it can never peek/overflow) */}
+      {open && (
+      <div className="fixed inset-0 z-50">
         <button
           type="button"
           aria-label="Close menu"
           onClick={() => setOpen(false)}
-          className={`absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity duration-300 ${open ? 'opacity-100' : 'opacity-0'}`}
+          className="gd-fade-in absolute inset-0 bg-black/60 backdrop-blur-sm"
         />
         <nav
           aria-label="Main menu"
-          className={`absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col overflow-y-auto bg-surface shadow-2xl ring-1 ring-line transition-transform duration-300 ease-out ${open ? 'translate-x-0' : 'translate-x-full'}`}
+          className="gd-slide-in absolute right-0 top-0 flex h-full w-[85vw] max-w-sm flex-col overflow-y-auto bg-surface shadow-2xl ring-1 ring-line"
         >
           <div className="flex items-center justify-between px-5 py-4">
             <span className="flex items-center gap-2.5">
@@ -121,8 +119,8 @@ export default function Header() {
                       key={item.label}
                       href={item.href}
                       onClick={() => setOpen(false)}
-                      style={{ transitionDelay: open ? `${gi * 90 + i * 50}ms` : '0ms' }}
-                      className={`group flex items-center gap-3 rounded-2xl bg-card px-3.5 py-3 ring-1 ring-line transition-all duration-300 hover:-translate-y-0.5 hover:ring-brand-emerald hover:shadow-lg hover:shadow-brand-emerald/10 active:scale-[0.98] ${open ? 'translate-x-0 opacity-100' : 'translate-x-6 opacity-0'} ${location.pathname === item.href ? 'ring-brand-emerald' : ''}`}
+                      style={{ animationDelay: `${gi * 90 + i * 50}ms` }}
+                      className={`gd-fade-up group flex items-center gap-3 rounded-2xl bg-card px-3.5 py-3 ring-1 ring-line transition-all duration-300 hover:-translate-y-0.5 hover:ring-brand-emerald hover:shadow-lg hover:shadow-brand-emerald/10 active:scale-[0.98] ${location.pathname === item.href ? 'ring-brand-emerald' : ''}`}
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-emerald/15 text-brand-emerald transition group-hover:scale-110 group-hover:-rotate-6">
                         <item.icon className="h-5 w-5" aria-hidden />
@@ -142,6 +140,7 @@ export default function Header() {
           </div>
         </nav>
       </div>
+      )}
     </header>
   )
 }
