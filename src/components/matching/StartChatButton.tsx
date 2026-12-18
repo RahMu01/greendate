@@ -26,7 +26,7 @@ export default function StartChatButton({ className = '' }: { className?: string
         type="button"
         onClick={() => void start()}
         disabled={busy}
-        className={`inline-flex items-center gap-2 rounded-full bg-brand-emerald px-7 py-3.5 font-bold text-white transition hover:bg-brand-forest disabled:cursor-wait disabled:opacity-70 ${className}`}
+        className={`inline-flex items-center gap-2 rounded-full gd-glow bg-brand-emerald px-7 py-3.5 font-bold text-white transition hover:bg-brand-forest disabled:cursor-wait disabled:opacity-70 ${className}`}
       >
         {busy ? (
           <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden />

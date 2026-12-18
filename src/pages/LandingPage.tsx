@@ -151,10 +151,10 @@ export default function LandingPage() {
                 href={item.href}
                 style={{ animationDelay: `${i * 110}ms` }}
                 onClick={() => sfx.pop()}
-                className={`${i % 2 === 0 ? 'gd-fly-left' : 'gd-fly-right'} group rounded-3xl bg-card p-4 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:ring-brand-emerald hover:shadow-xl ${item.glow} active:scale-95`}
+                className={`${i % 2 === 0 ? 'gd-fly-left' : 'gd-fly-right'} gd-border-flow group rounded-3xl bg-card p-4 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:ring-brand-emerald hover:shadow-xl ${item.glow} active:scale-95`}
               >
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-emerald/15 text-brand-emerald transition group-hover:bg-brand-emerald group-hover:text-white">
-                  <item.icon className="gd-wiggle h-6 w-6" aria-hidden />
+                  <item.icon className="gd-icon-pop h-6 w-6" aria-hidden />
                 </span>
                 <span className="mt-2.5 block text-sm font-bold leading-tight">{item.title}</span>
                 <span className="mt-1 block text-[11px] leading-snug text-muted">{item.bn}</span>

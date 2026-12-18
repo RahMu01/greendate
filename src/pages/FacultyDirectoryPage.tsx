@@ -84,7 +84,7 @@ export default function FacultyDirectoryPage() {
                       setSelected(p)
                     }
                   }}
-                  className="w-full appearance-none rounded-full bg-card px-5 py-3.5 pr-12 font-semibold ring-1 ring-line outline-none transition focus:ring-2 focus:ring-brand-emerald"
+                  className="w-full gd-glow appearance-none rounded-full bg-card px-5 py-3.5 pr-12 font-semibold ring-1 ring-brand-emerald/50 outline-none transition focus:ring-2 focus:ring-brand-emerald"
                 >
                   {CSE_DIRECTORY.map((p) => (
                     <option key={p.name} value={p.name}>
@@ -141,7 +141,7 @@ export default function FacultyDirectoryPage() {
               </div>
             </article>
 
-            <label className="mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full bg-card px-4 py-2.5 ring-1 ring-line focus-within:ring-brand-emerald">
+            <label className="mx-auto mt-8 flex max-w-2xl items-center gap-2 rounded-full bg-card px-4 py-2.5 gd-glow ring-1 ring-brand-emerald/50 focus-within:ring-2 focus-within:ring-brand-emerald">
               <Search className="h-4 w-4 text-muted" aria-hidden />
               <input
                 value={query}
@@ -204,7 +204,7 @@ export default function FacultyDirectoryPage() {
                       setCourse(c)
                     }
                   }}
-                  className="w-full appearance-none rounded-full bg-card px-5 py-3.5 pr-12 font-semibold ring-1 ring-line outline-none transition focus:ring-2 focus:ring-brand-emerald"
+                  className="w-full gd-glow appearance-none rounded-full bg-card px-5 py-3.5 pr-12 font-semibold ring-1 ring-brand-emerald/50 outline-none transition focus:ring-2 focus:ring-brand-emerald"
                 >
                   {COURSE_COORDINATORS.map((c) => (
                     <option key={c.course} value={c.course}>
