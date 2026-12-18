@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { ThemeProvider } from './contexts/ThemeContext'
 import LandingPage from './pages/LandingPage'
 import WelcomeIntro from './components/common/WelcomeIntro'
+import InstallApp from './components/common/InstallApp'
 
 const MatchingPage = lazy(() => import('./pages/MatchingPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
@@ -26,6 +27,7 @@ export default function App() {
     <ThemeProvider>
       <BrowserRouter>
         <WelcomeIntro />
+        <InstallApp />
         <Suspense fallback={<div className="min-h-svh bg-surface" aria-label="Loading" />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />

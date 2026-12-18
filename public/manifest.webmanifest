@@ -1,0 +1,22 @@
+{
+  "name": "GreenDate — Strangers Today. Connections Tomorrow.",
+  "short_name": "GreenDate",
+  "description": "Anonymous random chat, faculty reviews and academic calendar for the Green University of Bangladesh community.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#071A15",
+  "theme_color": "#064E3B",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Start Chat", "url": "/matching" },
+    { "name": "Faculty Review", "url": "/faculty-reviews" },
+    { "name": "Academic Calendar", "url": "/academic-calendar" }
+  ]
+}
