@@ -1,19 +1,21 @@
 // GUB faculty directory — official department "Meet Our Faculties" pages
 // (same verified dataset as BhaiyaHelp, collected 2026-12-09). No invented names.
-export type Faculty = { key: string; name: string; title: string; dept: string }
+export type Faculty = { key: string; name: string; title: string; dept: string; photo?: string }
 export const DEPARTMENTS = ['CSE','EEE','Textile','SWE','Business','English','Sociology','JMC','Law'] as const
 export const FACULTY: Faculty[] = [
  {
   "key": "cse-mr-syed-ahsanul-kabir",
   "name": "Mr. Syed Ahsanul Kabir",
   "title": "Chairperson",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/324.jpg"
  },
  {
   "key": "cse-prof-dr-mohammad-shorif-uddin",
   "name": "Prof. Dr. Mohammad Shorif Uddin",
   "title": "Professor & Vice-Chancellor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/26108.png"
  },
  {
   "key": "cse-prof-dr-md-saiful-azad",
@@ -67,97 +69,113 @@ export const FACULTY: Faculty[] = [
   "key": "cse-mr-humayan-kabir-rana",
   "name": "Mr. Humayan Kabir Rana",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/269.png"
  },
  {
   "key": "cse-ms-farhana-akter-sunny",
   "name": "Ms. Farhana Akter Sunny",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/204.jpg"
  },
  {
   "key": "cse-mr-md-monirul-islam",
   "name": "Mr. Md. Monirul Islam",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/447.png"
  },
  {
   "key": "cse-mr-md-robiul-islam",
   "name": "Mr. Md. Robiul Islam",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/656.jpg"
  },
  {
   "key": "cse-ms-babe-sultana",
   "name": "Ms. Babe Sultana",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/153.jpg"
  },
  {
   "key": "cse-ms-tanpia-tasnim",
   "name": "Ms. Tanpia Tasnim",
   "title": "Assistant Professor & Program Coordinator",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/875.jpg"
  },
  {
   "key": "cse-mr-md-parvez-hossain",
   "name": "Mr. Md. Parvez Hossain",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/579.png"
  },
  {
   "key": "cse-mr-md-riad-hassan",
   "name": "Mr. Md. Riad Hassan",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/648.png"
  },
  {
   "key": "cse-mr-md-solaiman-mia",
   "name": "Mr. Md. Solaiman Mia",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/830.jpg"
  },
  {
   "key": "cse-ms-shamima-akter",
   "name": "Ms. Shamima Akter",
   "title": "Assistant Professor",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/782.jpeg"
  },
  {
   "key": "cse-ms-samiha-islam-tanni",
   "name": "Ms. Samiha Islam Tanni",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/715.jpg"
  },
  {
   "key": "cse-ms-feroza-naznin",
   "name": "Ms. Feroza Naznin",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/226.jpg"
  },
  {
   "key": "cse-ms-umme-habiba",
   "name": "Ms. Umme Habiba",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/913.jpg"
  },
  {
   "key": "cse-mr-montaser-abdul-quader",
   "name": "Mr. Montaser Abdul Quader",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/478.png"
  },
  {
   "key": "cse-ms-fatema-akter",
   "name": "Ms. Fatema Akter",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/220.jpg"
  },
  {
   "key": "cse-mr-md-atikuzzaman",
   "name": "Mr. Md. Atikuzzaman",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/130.jpg"
  },
  {
   "key": "cse-mr-md-sabbir-hosen-mamun",
@@ -169,37 +187,43 @@ export const FACULTY: Faculty[] = [
   "key": "cse-mr-md-shoab-alam",
   "name": "Mr. Md. Shoab Alam",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/34720.jpg"
  },
  {
   "key": "cse-mr-md-ataullha",
   "name": "Mr. Md. Ataullha",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/39170.jpg"
  },
  {
   "key": "cse-ms-jannathul-moawa-hasi",
   "name": "Ms. Jannathul Moawa Hasi",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/39343.jpg"
  },
  {
   "key": "cse-ms-mayeesha-farjana",
   "name": "Ms. Mayeesha Farjana",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40419.jpg"
  },
  {
   "key": "cse-ms-samia-rahman",
   "name": "Ms. Samia Rahman",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40420.jpg"
  },
  {
   "key": "cse-mr-ayan-sarkar",
   "name": "Mr. Ayan Sarkar",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/41496.jpg"
  },
  {
   "key": "cse-mr-mahdi-hassan",
@@ -211,25 +235,29 @@ export const FACULTY: Faculty[] = [
   "key": "cse-mr-md-nasiat-hasan-fahim",
   "name": "Mr. Md. Nasiat Hasan Fahim",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/46673.jpg"
  },
  {
   "key": "cse-ms-sanjida-akter",
   "name": "Ms. Sanjida Akter",
   "title": "Lecturer",
-  "dept": "CSE"
+  "dept": "CSE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/41895.jpg"
  },
  {
   "key": "eee-dr-md-hasan-maruf",
   "name": "Dr. Md. Hasan Maruf",
   "title": "Chairperson",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/411.jpg"
  },
  {
   "key": "eee-prof-dr-md-fayzur-rahman",
   "name": "Prof. Dr. Md. Fayzur Rahman",
   "title": "Professor",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/222.jpg"
  },
  {
   "key": "eee-prof-dr-khawza-iftekhar-uddin-ahmed",
@@ -241,25 +269,29 @@ export const FACULTY: Faculty[] = [
   "key": "eee-prof-dr-md-quamrul-ahsan",
   "name": "Prof. Dr. Md. Quamrul Ahsan",
   "title": "Professor",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/33.png"
  },
  {
   "key": "eee-dr-md-ahsanul-alam",
   "name": "Dr. Md. Ahsanul Alam",
   "title": "Associate Professor",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/36.png"
  },
  {
   "key": "eee-dr-mohammed-nazmus-shakib",
   "name": "Dr. Mohammed Nazmus Shakib",
   "title": "Associate Professor",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/544.jpg"
  },
  {
   "key": "eee-mr-shahriar-mahmud-kabir",
   "name": "Mr. Shahriar Mahmud Kabir",
   "title": "Assistant Professor",
-  "dept": "EEE"
+  "dept": "EEE",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/325.png"
  },
  {
   "key": "eee-ms-meherun-nesa",
@@ -409,7 +441,8 @@ export const FACULTY: Faculty[] = [
   "key": "textile-mr-md-mahbubur-rahman",
   "name": "Mr. Md. Mahbubur Rahman",
   "title": "Assistant Professor",
-  "dept": "Textile"
+  "dept": "Textile",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/375.jpg"
  },
  {
   "key": "textile-ms-suraiya-ireen",
@@ -433,7 +466,8 @@ export const FACULTY: Faculty[] = [
   "key": "textile-mr-md-monir-hossan",
   "name": "Mr. Md. Monir Hossan",
   "title": "Lecturer",
-  "dept": "Textile"
+  "dept": "Textile",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/468.jpg"
  },
  {
   "key": "textile-mr-md-omar-faruque",
@@ -541,7 +575,8 @@ export const FACULTY: Faculty[] = [
   "key": "business-dr-mohammad-delwar-hussain",
   "name": "Dr. Mohammad Delwar Hussain",
   "title": "Chairperson",
-  "dept": "Business"
+  "dept": "Business",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/177.jpeg"
  },
  {
   "key": "business-prof-dr-mohammed-tareque-aziz",
@@ -595,7 +630,8 @@ export const FACULTY: Faculty[] = [
   "key": "business-ms-nusrat-jahan",
   "name": "Ms. Nusrat Jahan",
   "title": "Lecturer",
-  "dept": "Business"
+  "dept": "Business",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/570.jpg"
  },
  {
   "key": "business-ms-showkat-ara-khanam",
@@ -649,13 +685,15 @@ export const FACULTY: Faculty[] = [
   "key": "english-dr-md-shamim-mondol",
   "name": "Dr. Md. Shamim Mondol",
   "title": "Chairperson",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/778.jpg"
  },
  {
   "key": "english-prof-dr-md-shahidullah",
   "name": "Prof. Dr. Md. Shahidullah",
   "title": "Professor",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/26913.jpg"
  },
  {
   "key": "english-dr-md-elham-hossain",
@@ -697,49 +735,57 @@ export const FACULTY: Faculty[] = [
   "key": "english-mr-m-ashiqur-rahman-sourav",
   "name": "Mr. M Ashiqur Rahman Sourav",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/31398.jpg"
  },
  {
   "key": "english-mr-hazzaz-al-abtahee-nijhum",
   "name": "Mr. Hazzaz Al Abtahee Nijhum",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/31397.jpg"
  },
  {
   "key": "english-ms-samsad-sultana",
   "name": "Ms. Samsad Sultana",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/34306.jpg"
  },
  {
   "key": "english-mr-abdullah-bin-bashar",
   "name": "Mr. Abdullah Bin Bashar",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40454.jpg"
  },
  {
   "key": "english-mr-arafat-shahriar",
   "name": "Mr. Arafat Shahriar",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40453.jpg"
  },
  {
   "key": "english-ms-raisa-nuzhat",
   "name": "Ms. Raisa Nuzhat",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40452.jpg"
  },
  {
   "key": "english-ms-kashfia-israt",
   "name": "Ms. Kashfia Israt",
   "title": "Lecturer",
-  "dept": "English"
+  "dept": "English",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/40455.jpg"
  },
  {
   "key": "sociology-prof-dr-abul-hossain",
   "name": "Prof. Dr. Abul Hossain",
   "title": "Chairperson",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/9.jpg"
  },
  {
   "key": "sociology-riazul-islam-thakur",
@@ -751,31 +797,36 @@ export const FACULTY: Faculty[] = [
   "key": "sociology-mr-md-samiul-islam",
   "name": "Mr. Md. Samiul Islam",
   "title": "Assistant Professor",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/719.jpg"
  },
  {
   "key": "sociology-mr-humayun-kabir",
   "name": "Mr. Humayun Kabir",
   "title": "Assistant Professor",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/266.jpg"
  },
  {
   "key": "sociology-ms-azmera-sultana",
   "name": "Ms. Azmera Sultana",
   "title": "Lecturer",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/31394.jpg"
  },
  {
   "key": "sociology-ms-esfaara-mim",
   "name": "Ms. Esfaara Mim",
   "title": "Lecturer",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/39166.jpg"
  },
  {
   "key": "sociology-mr-md-nasim-uddin",
   "name": "Mr. Md. Nasim Uddin",
   "title": "Lecturer",
-  "dept": "Sociology"
+  "dept": "Sociology",
+  "photo": "https://hr.green.edu.bd/Upload/Avatar/Employee/39180.jpg"
  },
  {
   "key": "jmc-dr-habib-mohammad-ali",

@@ -34,6 +34,20 @@ function Stars({ value, onChange, label }: { value: number; onChange?: (v: numbe
   )
 }
 
+
+function FacultyAvatar({ faculty, size = 'md' }: { faculty: Faculty; size?: 'md' | 'lg' }) {
+  const cls = size === 'lg' ? 'h-16 w-16 text-lg' : 'h-12 w-12 text-sm'
+  const initials = faculty.name.replace(/^(Mr|Ms|Mrs|Dr|Prof|Professor)\.?\s+/gi, '').split(' ').filter(Boolean).slice(0, 2).map((w) => w[0]).join('').toUpperCase()
+  if (faculty.photo) {
+    return <img src={faculty.photo} alt={faculty.name} loading="lazy" className={`${cls} shrink-0 rounded-full object-cover ring-2 ring-brand-emerald/40`} />
+  }
+  return (
+    <span aria-hidden className={`${cls} flex shrink-0 items-center justify-center rounded-full bg-brand-emerald/15 font-bold text-brand-emerald ring-2 ring-brand-emerald/40`}>
+      {initials}
+    </span>
+  )
+}
+
 const QUESTIONS = [
   { id: 'teaching', bn: 'স্যার/ম্যাম ক্লাসে কেমন পড়ান?', en: 'Teaching quality' },
   { id: 'friendliness', bn: 'ব্যবহার কেমন? প্রশ্ন করলে রাগ করেন?', en: 'Friendliness' },
@@ -173,8 +187,13 @@ export default function FacultyReviewsPage() {
                 onClick={() => void openFaculty(f)}
                 className="rounded-3xl bg-card p-4 text-left ring-1 ring-line transition hover:ring-brand-emerald"
               >
-                <p className="font-bold leading-snug">{f.name}</p>
-                <p className="mt-0.5 text-xs text-muted">{f.title}</p>
+                <span className="flex items-center gap-3">
+                  <FacultyAvatar faculty={f} />
+                  <span>
+                    <span className="block font-bold leading-snug">{f.name}</span>
+                    <span className="mt-0.5 block text-xs text-muted">{f.title}</span>
+                  </span>
+                </span>
                 <p className="mt-1 inline-block rounded-full bg-brand-emerald/15 px-2 py-0.5 text-[11px] font-bold text-brand-emerald">
                   {f.dept}
                 </p>
@@ -198,11 +217,14 @@ export default function FacultyReviewsPage() {
         <div className="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-3" role="dialog" aria-modal="true">
           <div className="mx-auto my-4 w-full max-w-xl rounded-3xl bg-surface p-5 ring-1 ring-line">
             <div className="flex items-start justify-between gap-3">
-              <div>
+              <div className="flex items-center gap-3">
+                <FacultyAvatar faculty={selected} size="lg" />
+                <div>
                 <h2 className="text-xl font-bold leading-snug">{selected.name}</h2>
                 <p className="text-sm text-muted">
                   {selected.title} · {selected.dept}
                 </p>
+                </div>
               </div>
               <button
                 type="button"
