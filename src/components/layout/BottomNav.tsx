@@ -5,7 +5,7 @@ import { sfx } from '../../lib/sfx'
 
 const TABS = [
   { label: 'Home', bn: 'হোম', href: '/', icon: Home, center: false },
-  { label: 'Explore', bn: 'এক্সপ্লোর', href: '/faculty-reviews', icon: Compass, center: false },
+  { label: 'Explore', bn: 'এক্সপ্লোর', href: '/explore', icon: Compass, center: false },
   { label: 'Chat', bn: 'চ্যাট', href: '/matching', icon: MessagesSquare, center: true },
   { label: 'FacultyBook', bn: 'ফ্যাকাল্টিবুক', href: '/faculty-directory', icon: BookOpen, center: false },
   { label: 'Calendar', bn: 'ক্যালেন্ডার', href: '/academic-calendar', icon: CalendarDays, center: false },

@@ -74,7 +74,7 @@ export default function Header() {
         <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
           {[
             ['Home', '/'],
-            ['Explore', '/faculty-reviews'],
+            ['Explore', '/explore'],
             ['FacultyBook', '/faculty-directory'],
             ['Calendar', '/academic-calendar'],
             ['GreenBot', '/bot'],
