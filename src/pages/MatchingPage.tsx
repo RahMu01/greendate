@@ -26,6 +26,7 @@ export default function MatchingPage() {
   const [state, setState] = useState<State>({ kind: 'loading' })
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
+  const [waitSecs, setWaitSecs] = useState(0)
   const stateRef = useRef(state)
   useEffect(() => {
     stateRef.current = state
@@ -95,6 +96,12 @@ export default function MatchingPage() {
     }
   }, [state])
 
+  useEffect(() => {
+    if (state.kind !== 'ready' || state.match.state !== 'waiting') return
+    const t = window.setInterval(() => setWaitSecs((v) => v + 1), 1000)
+    return () => window.clearInterval(t)
+  }, [state])
+
   async function act(fn: () => Promise<MatchStatus>, failMessage: string) {
     if (state.kind !== 'ready') return
     setBusy(true)
@@ -109,8 +116,10 @@ export default function MatchingPage() {
     }
   }
 
-  const findStranger = () =>
-    act(async () => (await import('../services/matching')).joinQueue(), 'Could not join the queue.')
+  const findStranger = () => {
+    setWaitSecs(0)
+    return act(async () => (await import('../services/matching')).joinQueue(), 'Could not join the queue.')
+  }
   const cancelSearch = () =>
     act(async () => (await import('../services/matching')).cancelQueue(), 'Could not cancel.')
   const disconnect = (roomId: string) =>
@@ -238,6 +247,21 @@ export default function MatchingPage() {
                   >
                     <X className="h-4 w-4" aria-hidden /> Cancel search
                   </button>
+                  {waitSecs >= 15 && (
+                    <div className="mt-5 rounded-2xl bg-surface p-4 ring-1 ring-line">
+                      <p className="text-sm text-muted">
+                        Nobody is active right now ({waitSecs}s). Chat with our bot
+                        while you wait — it is clearly a bot, not a fake student.
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => navigate('/bot')}
+                        className="mt-3 rounded-full bg-brand-emerald px-6 py-2.5 font-bold text-white transition hover:bg-brand-forest"
+                      >
+                        🤖 CHAT WITH GREENBOT
+                      </button>
+                    </div>
+                  )}
                 </>
               )}
 

@@ -5,6 +5,7 @@ import LandingPage from './pages/LandingPage'
 
 const MatchingPage = lazy(() => import('./pages/MatchingPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
+const BotChatPage = lazy(() => import('./pages/BotChatPage'))
 const FriendsPage = lazy(() => import('./pages/FriendsPage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
@@ -26,6 +27,7 @@ export default function App() {
             <Route path="/" element={<LandingPage />} />
             <Route path="/matching" element={<MatchingPage />} />
             <Route path="/chat/:roomId" element={<ChatPage />} />
+            <Route path="/bot" element={<BotChatPage />} />
             <Route path="/friends" element={<FriendsPage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminPage />} />
