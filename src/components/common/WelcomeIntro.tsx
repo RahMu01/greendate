@@ -98,6 +98,8 @@ export default function WelcomeIntro() {
   function close() {
     try {
       sessionStorage.setItem('greendate-welcome', 'seen')
+      localStorage.setItem('greendate-chat-unlocked', 'yes')
+      window.dispatchEvent(new Event('greendate-unlock'))
     } catch {
       /* ignore */
     }

@@ -4,6 +4,7 @@ import { ThemeProvider } from './contexts/ThemeContext'
 import LandingPage from './pages/LandingPage'
 import WelcomeIntro from './components/common/WelcomeIntro'
 import InstallApp from './components/common/InstallApp'
+import BottomNav from './components/layout/BottomNav'
 
 const MatchingPage = lazy(() => import('./pages/MatchingPage'))
 const ChatPage = lazy(() => import('./pages/ChatPage'))
@@ -29,6 +30,7 @@ export default function App() {
       <BrowserRouter>
         <WelcomeIntro />
         <InstallApp />
+        <BottomNav />
         <Suspense fallback={<div className="min-h-svh bg-surface" aria-label="Loading" />}>
           <Routes>
             <Route path="/" element={<LandingPage />} />

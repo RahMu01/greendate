@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  BookOpen,
   Bot,
   CalendarDays,
   GraduationCap,
@@ -17,6 +18,7 @@ import Footer from '../components/layout/Footer'
 import MascotArt from '../components/common/MascotArt'
 import PlatformStatus from '../components/common/PlatformStatus'
 import StartChatButton from '../components/matching/StartChatButton'
+import { sfx } from '../lib/sfx'
 
 
 const QUICK = [
@@ -26,6 +28,8 @@ const QUICK = [
   { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', glow: 'hover:shadow-rose-400/25' },
   { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', glow: 'hover:shadow-sky-400/25' },
   { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', glow: 'hover:shadow-violet-400/25' },
+  { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', glow: 'hover:shadow-emerald-400/25' },
+  { icon: CalendarDays, title: 'Calendar 2027', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', glow: 'hover:shadow-blue-400/25' },
 ] as const
 
 const STEPS = [
@@ -140,13 +144,14 @@ export default function LandingPage() {
 
         {/* Interactive feature buttons */}
         <section className="mx-auto w-full max-w-6xl px-4 pb-4 pt-2 sm:px-6" aria-label="Explore GreenDate">
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             {QUICK.map((item, i) => (
               <a
                 key={item.title}
                 href={item.href}
-                style={{ animationDelay: `${i * 80}ms` }}
-                className={`gd-fade-up group rounded-3xl bg-card p-4 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:ring-brand-emerald hover:shadow-xl ${item.glow} active:scale-95`}
+                style={{ animationDelay: `${i * 110}ms` }}
+                onClick={() => sfx.pop()}
+                className={`${i % 2 === 0 ? 'gd-fly-left' : 'gd-fly-right'} group rounded-3xl bg-card p-4 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:ring-brand-emerald hover:shadow-xl ${item.glow} active:scale-95`}
               >
                 <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-emerald/15 text-brand-emerald transition group-hover:bg-brand-emerald group-hover:text-white">
                   <item.icon className="gd-wiggle h-6 w-6" aria-hidden />
