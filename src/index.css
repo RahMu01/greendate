@@ -71,3 +71,5 @@ body {
 @keyframes gd-bounce-in { 0% { opacity: 0; transform: translateY(-34px) scale(.5); } 60% { opacity: 1; transform: translateY(6px) scale(1.15); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
 .gd-bounce-in { animation: gd-bounce-in .6s cubic-bezier(.2,1.4,.4,1) both; }
 @media (prefers-reduced-motion: reduce) { .gd-pop-in, .gd-letter, .gd-bounce-in { animation: none; } }
+html, body, #root { max-width: 100%; overflow-x: clip; }
+select, input, textarea, img { max-width: 100%; }

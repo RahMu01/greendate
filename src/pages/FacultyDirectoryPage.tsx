@@ -125,7 +125,7 @@ export default function FacultyDirectoryPage() {
                       <a
                         key={e}
                         href={`mailto:${e}`}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald/15 px-4 py-2 text-sm font-bold text-brand-emerald ring-1 ring-brand-emerald/30 transition hover:-translate-y-0.5 hover:bg-brand-emerald hover:text-white active:scale-95"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald/15 max-w-full break-all px-4 py-2 text-sm font-bold text-brand-emerald ring-1 ring-brand-emerald/30 transition hover:-translate-y-0.5 hover:bg-brand-emerald hover:text-white active:scale-95"
                       >
                         <Mail className="h-4 w-4" aria-hidden /> {e}
                       </a>
@@ -162,7 +162,7 @@ export default function FacultyDirectoryPage() {
                     setSelected(p)
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
-                  className={`gd-fade-up group flex items-center gap-3 rounded-3xl bg-card p-4 text-left ring-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-emerald/15 active:scale-95 ${
+                  className={`gd-fade-up group flex w-full min-w-0 items-center gap-3 rounded-3xl bg-card p-4 text-left ring-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-emerald/15 active:scale-95 ${
                     selected.name === p.name ? 'ring-2 ring-brand-emerald' : 'ring-line hover:ring-brand-emerald'
                   }`}
                 >
@@ -224,7 +224,7 @@ export default function FacultyDirectoryPage() {
               {course.email && (
                 <a
                   href={`mailto:${course.email}`}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand-emerald/15 px-4 py-2 text-sm font-bold text-brand-emerald ring-1 ring-brand-emerald/30 transition hover:-translate-y-0.5 hover:bg-brand-emerald hover:text-white active:scale-95"
+                  className="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand-emerald/15 max-w-full break-all px-4 py-2 text-sm font-bold text-brand-emerald ring-1 ring-brand-emerald/30 transition hover:-translate-y-0.5 hover:bg-brand-emerald hover:text-white active:scale-95"
                 >
                   <Mail className="h-4 w-4" aria-hidden /> {course.email}
                 </a>
@@ -241,7 +241,7 @@ export default function FacultyDirectoryPage() {
                     setCourse(c)
                     window.scrollTo({ top: 0, behavior: 'smooth' })
                   }}
-                  className={`gd-fade-up rounded-3xl bg-card p-4 text-left ring-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-emerald/15 active:scale-95 ${
+                  className={`gd-fade-up w-full min-w-0 rounded-3xl bg-card p-4 text-left ring-1 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-emerald/15 active:scale-95 ${
                     course.course === c.course ? 'ring-2 ring-brand-emerald' : 'ring-line hover:ring-brand-emerald'
                   }`}
                 >
