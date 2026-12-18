@@ -35,7 +35,7 @@ export default function FacultyDirectoryPage() {
         <div className="text-center">
           <Users className="gd-float mx-auto h-11 w-11 text-brand-emerald" aria-hidden />
           <h1 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">
-            Faculty <span className="text-brand-emerald">Directory</span>
+            Faculty<span className="text-brand-emerald">Book</span> 📖
           </h1>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">
             CSE Faculty list — Fall 2026. নাম সিলেক্ট করো, রুম নম্বর, ডেস্ক আর অফিসিয়াল ইমেইল দেখো।

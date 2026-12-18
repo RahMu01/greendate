@@ -35,7 +35,7 @@ const MENU = [
     items: [
       { label: 'Faculty Review', desc: '159 GUB teachers, anonymous stars', href: '/faculty-reviews', icon: GraduationCap },
       { label: 'Academic Calendar', desc: 'Classes, exams, holidays 2027', href: '/academic-calendar', icon: CalendarDays },
-      { label: 'Faculty Directory', desc: 'Select a name · room, desk, email', href: '/faculty-directory', icon: Users },
+      { label: 'FacultyBook', desc: 'Select a name · room, desk, email', href: '/faculty-directory', icon: Users },
       { label: 'Friends', desc: 'People you connected with', href: '/friends', icon: HeartHandshake },
       { label: 'Profile', desc: 'Your mascot & private identity', href: '/profile', icon: UserRound },
     ],
