@@ -2,6 +2,7 @@ import {
   BookOpen,
   Bot,
   CalendarDays,
+  Calculator,
   Compass,
   Eye,
   GraduationCap,
@@ -22,6 +23,7 @@ const FEATURES = [
   { icon: Bot, title: 'GreenBot', bn: 'কেউ না থাকলে বট আছে', href: '/bot', grad: 'from-violet-500 to-fuchsia-500' },
   { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', grad: 'from-pink-500 to-rose-400' },
   { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', grad: 'from-cyan-500 to-sky-400' },
+  { icon: Calculator, title: 'CGPA Calculator', bn: 'GPA/CGPA হিসাব করো', href: '/cgpa', grad: 'from-orange-500 to-amber-400' },
   { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', grad: 'from-teal-500 to-green-400' },
 ] as const
 
