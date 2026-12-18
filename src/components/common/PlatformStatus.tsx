@@ -15,6 +15,23 @@ type State =
 export default function PlatformStatus() {
   const [state, setState] = useState<State>({ kind: 'checking' })
   const online = useOnlineCount()
+  const [visits, setVisits] = useState<number | null>(null)
+
+  useEffect(() => {
+    let cancelled = false
+    void import('../../lib/supabase').then(async ({ supabase }) => {
+      if (!supabase) return
+      try {
+        const counted = sessionStorage.getItem('greendate-visit-counted')
+        const { data } = counted
+          ? await supabase.rpc('get_total_visits')
+          : await supabase.rpc('increment_visit')
+        if (!counted) sessionStorage.setItem('greendate-visit-counted', 'yes')
+        if (!cancelled && typeof data === 'number') setVisits(data)
+      } catch { /* counter is best-effort */ }
+    })
+    return () => { cancelled = true }
+  }, [])
 
   useEffect(() => {
     let cancelled = false
@@ -43,7 +60,7 @@ export default function PlatformStatus() {
         <span className="inline-flex items-center gap-2">
           <span className="gd-pulse-dot h-2.5 w-2.5 rounded-full bg-brand-emerald" aria-hidden />
           Platform online
-          <span className="text-muted">· {online === null ? 'counting who is online…' : `${online} ${online === 1 ? 'person' : 'people'} online now`}</span>
+          <span className="text-muted">· {online === null ? 'counting who is online…' : `${online} ${online === 1 ? 'person' : 'people'} online now`}{visits !== null && <span className="text-muted">· {visits.toLocaleString()} visits</span>}</span>
         </span>
       )}
       {state.kind === 'setup' && (
