@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /chat/
+Disallow: /matching
+Disallow: /profile
+
+Sitemap: https://greendate.vercel.app/sitemap.xml
