@@ -17,16 +17,16 @@ import Footer from '../components/layout/Footer'
 import { sfx } from '../lib/sfx'
 
 const FEATURES = [
-  { icon: MessagesSquare, title: 'Anonymous Chat', bn: 'নাম ছাড়াই আড্ডা', href: '/matching', grad: 'from-emerald-500 to-teal-400' },
-  { icon: GraduationCap, title: 'Faculty Review', bn: 'স্যার/ম্যাম কেমন পড়ান?', href: '/faculty-reviews', grad: 'from-amber-500 to-rose-500' },
-  { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', grad: 'from-green-500 to-emerald-400' },
-  { icon: CalendarDays, title: 'Academic Calendar', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', grad: 'from-sky-500 to-indigo-500' },
-  { icon: Bot, title: 'GreenBot', bn: 'কেউ না থাকলে বট আছে', href: '/bot', grad: 'from-violet-500 to-fuchsia-500' },
-  { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', grad: 'from-pink-500 to-rose-400' },
-  { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', grad: 'from-cyan-500 to-sky-400' },
-  { icon: Calculator, title: 'CGPA Calculator', bn: 'GPA/CGPA হিসাব করো', href: '/cgpa', grad: 'from-orange-500 to-amber-400' },
-  { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', grad: 'from-emerald-600 to-green-400' },
-  { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', grad: 'from-teal-500 to-green-400' },
+  { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', grad: 'from-emerald-600 to-green-400', hot: 'NEW' },
+  { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', grad: 'from-green-500 to-emerald-400', hot: 'HOT' },
+  { icon: CalendarDays, title: 'Academic Calendar', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', grad: 'from-sky-500 to-indigo-500', hot: 'HOT' },
+  { icon: Calculator, title: 'CGPA Calculator', bn: 'GPA/CGPA হিসাব করো', href: '/cgpa', grad: 'from-orange-500 to-amber-400', hot: 'HOT' },
+  { icon: GraduationCap, title: 'Faculty Review', bn: 'স্যার/ম্যাম কেমন পড়ান?', href: '/faculty-reviews', grad: 'from-amber-500 to-rose-500', hot: 'HOT' },
+  { icon: MessagesSquare, title: 'Anonymous Chat', bn: 'নাম ছাড়াই আড্ডা', href: '/matching', grad: 'from-emerald-500 to-teal-400', hot: '' },
+  { icon: Bot, title: 'GreenBot', bn: 'কেউ না থাকলে বট আছে', href: '/bot', grad: 'from-violet-500 to-fuchsia-500', hot: '' },
+  { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', grad: 'from-pink-500 to-rose-400', hot: '' },
+  { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', grad: 'from-cyan-500 to-sky-400', hot: '' },
+  { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', grad: 'from-teal-500 to-green-400', hot: '' },
 ] as const
 
 export default function ExplorePage() {
@@ -51,16 +51,21 @@ export default function ExplorePage() {
               href={f.href}
               onClick={() => sfx.pop()}
               style={{ animationDelay: `${i * 110}ms` }}
-              className={`${i % 2 === 0 ? 'gd-fly-left' : 'gd-fly-right'} gd-border-flow group relative overflow-hidden rounded-[1.75rem] bg-card p-5 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-2xl hover:shadow-brand-emerald/20 active:scale-95`}
+              className={`${i % 2 === 0 ? 'gd-fly-left' : 'gd-fly-right'} ${f.hot ? 'gd-border-flow gd-important' : ''} group relative overflow-hidden rounded-[1.75rem] bg-card p-5 text-center ring-1 ring-line transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.03] hover:shadow-2xl hover:shadow-brand-emerald/20 active:scale-95`}
             >
               <span
                 aria-hidden
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-brand-emerald/15 to-transparent transition-transform duration-700 group-hover:translate-x-full"
+                className={`pointer-events-none absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/25 to-transparent ${f.hot ? 'gd-shine' : '-translate-x-full transition-transform duration-700 group-hover:translate-x-[260%]'}`}
               />
+              {f.hot && (
+                <span className="gd-badge-bounce absolute right-3 top-3 z-10 rounded-full bg-gradient-to-r from-amber-500 to-rose-500 px-2.5 py-0.5 text-[10px] font-extrabold tracking-wider text-white shadow-lg">
+                  ⭐ {f.hot}
+                </span>
+              )}
               <span
                 className={`relative mx-auto flex h-16 w-16 items-center justify-center rounded-[1.35rem] bg-gradient-to-br ${f.grad} text-white shadow-lg transition duration-300 group-hover:scale-110 group-hover:-rotate-6`}
               >
-                <f.icon className="gd-icon-pop h-8 w-8" aria-hidden />
+                <f.icon className={`${f.hot ? 'gd-icon-pop' : ''} h-8 w-8`} aria-hidden />
               </span>
               <span className="relative mt-3 block font-extrabold leading-tight group-hover:text-brand-emerald">
                 {f.title}

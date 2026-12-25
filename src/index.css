@@ -88,3 +88,10 @@ select, input, textarea, img { max-width: 100%; }
 @keyframes gd-icon-pop { 0%,100% { transform: scale(1); } 50% { transform: scale(1.14) rotate(-4deg); } }
 .gd-icon-pop { animation: gd-icon-pop 1.8s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .gd-glow, .gd-border-flow::before, .gd-icon-pop { animation: none; } }
+@keyframes gd-important-glow { 0%,100% { box-shadow: 0 0 0 0 rgba(245,158,11,0), 0 10px 28px -8px rgba(16,185,129,.35); transform: translateY(0) scale(1); } 50% { box-shadow: 0 0 0 3px rgba(245,158,11,.35), 0 16px 38px -8px rgba(16,185,129,.55); transform: translateY(-4px) scale(1.02); } }
+.gd-important { animation: gd-important-glow 2.4s ease-in-out infinite; z-index: 1; }
+@keyframes gd-shine-sweep { 0% { transform: translateX(-160%) skewX(-18deg); } 55%,100% { transform: translateX(260%) skewX(-18deg); } }
+.gd-shine { animation: gd-shine-sweep 2.8s ease-in-out infinite; }
+@keyframes gd-badge-bounce { 0%,100% { transform: translateY(0) rotate(6deg) scale(1); } 50% { transform: translateY(-3px) rotate(6deg) scale(1.12); } }
+.gd-badge-bounce { animation: gd-badge-bounce 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .gd-important, .gd-shine, .gd-badge-bounce { animation: none; } }
