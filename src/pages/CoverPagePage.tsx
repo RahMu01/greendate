@@ -326,13 +326,13 @@ export default function CoverPagePage() {
             </button>
             <button type="button" disabled={!!busy}
               onClick={() => run('wa', () => sharePdf(
-                'Ikramul Akher Bhuiyan, Please Print it...',
+                'Badol Mama, Please Print it...',
                 'Cover Page for Print',
-                () => window.open('https://wa.me/8801755561996?text=' + encodeURIComponent('Ikramul Akher Bhuiyan, Please Print it...'), '_blank'),
-                'PDF attached ✅ Now choose WhatsApp → Ikramul Akher Bhuiyan → Send.',
+                () => window.open('https://wa.me/8801755561996?text=' + encodeURIComponent('Badol Mama, Please Print it...'), '_blank'),
+                'PDF attached ✅ Now choose WhatsApp → Badol Mama → Send.',
               ))}
               className="mt-2.5 flex w-full items-center justify-center gap-2 rounded-2xl bg-[#075e54] py-3.5 font-extrabold text-white transition active:scale-95 disabled:opacity-60">
-              <Printer className="h-5 w-5" /> {busy === 'wa' ? 'Making PDF…' : 'Print — Ikramul Akher Bhuiyan (WhatsApp)'}
+              <Printer className="h-5 w-5" /> {busy === 'wa' ? 'Making PDF…' : 'Print — Badol Mama (WhatsApp)'}
             </button>
             <button type="button" disabled={!!busy}
               onClick={() => run('mail', () => sharePdf(
