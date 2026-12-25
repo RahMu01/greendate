@@ -118,7 +118,7 @@ export default function MatchingPage() {
       if (state.kind === 'ready' && state.match.state !== 'waiting') sfx.stopWaitingVoice()
       return
     }
-    if (waitSecs >= 10 && !waitingVoicePlayed.current && (online === null || online <= 3)) {
+    if (!waitingVoicePlayed.current && (online === null || online <= 3)) {
       waitingVoicePlayed.current = true
       void sfx.waitingVoice()
     }
