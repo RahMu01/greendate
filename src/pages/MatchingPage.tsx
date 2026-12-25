@@ -33,7 +33,7 @@ export default function MatchingPage() {
   const stateRef = useRef(state)
   const prevMatch = useRef<string>('')
   useEffect(() => {
-    if (state.kind === 'ready' && state.match.state === 'matched' && prevMatch.current !== 'matched') sfx.match()
+    if (state.kind === 'ready' && state.match.state === 'matched' && prevMatch.current !== 'matched') sfx.matchVoice()
     if (state.kind === 'ready') prevMatch.current = state.match.state
   }, [state])
   useEffect(() => {

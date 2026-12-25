@@ -58,4 +58,15 @@ export const sfx = {
   success: () => play([[659, 0, 0.14], [988, 0.11, 0.24]], 'triangle', 0.08),
   error: () => play([[220, 0, 0.18], [185, 0.14, 0.22]], 'sawtooth', 0.04),
   typing: () => play([[990, 0, 0.05]], 'sine', 0.025),
+  matchVoice: async () => {
+    if (!enabled) return
+    try {
+      const { MATCH_VOICE_MP3_BASE64 } = await import('./matchVoiceClip')
+      const audio = new Audio(`data:audio/mpeg;base64,${MATCH_VOICE_MP3_BASE64}`)
+      audio.volume = 0.9
+      void audio.play().catch(() => sfx.match())
+    } catch {
+      sfx.match()
+    }
+  },
 }
