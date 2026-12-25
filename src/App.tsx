@@ -15,6 +15,7 @@ const AcademicCalendarPage = lazy(() => import('./pages/AcademicCalendarPage'))
 const FacultyDirectoryPage = lazy(() => import('./pages/FacultyDirectoryPage'))
 const ExplorePage = lazy(() => import('./pages/ExplorePage'))
 const CgpaPage = lazy(() => import('./pages/CgpaPage'))
+const CoverPagePage = lazy(() => import('./pages/CoverPagePage'))
 const ProfilePage = lazy(() => import('./pages/ProfilePage'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage'))
@@ -45,6 +46,7 @@ export default function App() {
             <Route path="/faculty-directory" element={<FacultyDirectoryPage />} />
             <Route path="/explore" element={<ExplorePage />} />
             <Route path="/cgpa" element={<CgpaPage />} />
+            <Route path="/cover-page" element={<CoverPagePage />} />
             <Route path="/profile" element={<ProfilePage />} />
             <Route path="/admin" element={<AdminPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

@@ -5,6 +5,7 @@ import {
   Calculator,
   Compass,
   Eye,
+  FileText,
   GraduationCap,
   HeartHandshake,
   MessagesSquare,
@@ -24,6 +25,7 @@ const FEATURES = [
   { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', grad: 'from-pink-500 to-rose-400' },
   { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', grad: 'from-cyan-500 to-sky-400' },
   { icon: Calculator, title: 'CGPA Calculator', bn: 'GPA/CGPA হিসাব করো', href: '/cgpa', grad: 'from-orange-500 to-amber-400' },
+  { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', grad: 'from-emerald-600 to-green-400' },
   { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', grad: 'from-teal-500 to-green-400' },
 ] as const
 

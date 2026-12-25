@@ -18,6 +18,7 @@ import {
   VolumeX,
   X,
   Calculator,
+  FileText,
 } from 'lucide-react'
 import ThemeToggle from '../common/ThemeToggle'
 import { useOnlineCount } from '../../lib/presence'
@@ -38,6 +39,7 @@ const MENU = [
       { label: 'Academic Calendar', desc: 'Classes, exams, holidays 2027', href: '/academic-calendar', icon: CalendarDays },
       { label: 'FacultyBook', desc: 'Select a name · room, desk, email', href: '/faculty-directory', icon: Users },
       { label: 'CGPA Calculator', desc: 'GPA / CGPA হিসাব করো', href: '/cgpa', icon: Calculator },
+      { label: 'CoverPage', desc: 'Lab · Assignment · Project কভার পেজ', href: '/cover-page', icon: FileText },
       { label: 'Friends', desc: 'People you connected with', href: '/friends', icon: HeartHandshake },
       { label: 'Profile', desc: 'Your mascot & private identity', href: '/profile', icon: UserRound },
     ],
