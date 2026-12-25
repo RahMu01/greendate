@@ -6,6 +6,9 @@ export interface ChatMessage {
   room_id: string
   sender_id: string
   body: string
+  kind: 'text' | 'voice'
+  audio_path: string | null
+  duration_ms: number | null
   created_at: string
 }
 
@@ -27,7 +30,7 @@ function requireSupabase() {
 export async function fetchMessages(roomId: string): Promise<ChatMessage[]> {
   const { data, error } = await requireSupabase()
     .from('chat_messages')
-    .select('id, room_id, sender_id, body, created_at')
+    .select('id, room_id, sender_id, body, kind, audio_path, duration_ms, created_at')
     .eq('room_id', roomId)
     .order('created_at', { ascending: true })
     .limit(200)
@@ -44,6 +47,56 @@ export async function sendMessage(roomId: string, body: string): Promise<ChatMes
   })
   if (error) throw new Error(error.message)
   return data as ChatMessage
+}
+
+function voiceExtension(mimeType: string): string {
+  if (mimeType.includes('mp4') || mimeType.includes('m4a')) return 'm4a'
+  if (mimeType.includes('ogg')) return 'ogg'
+  if (mimeType.includes('mpeg') || mimeType.includes('mp3')) return 'mp3'
+  return 'webm'
+}
+
+/**
+ * Uploads the recording to the private voice-notes bucket at
+ * {roomId}/{userId}/{clientId}.{ext}, then creates the message row via RPC
+ * (server validates participation, path, duration and rate limits).
+ * If the RPC fails, the uploaded file is removed best-effort.
+ */
+export async function sendVoiceMessage(
+  roomId: string,
+  userId: string,
+  blob: Blob,
+  durationMs: number,
+): Promise<ChatMessage> {
+  const client = requireSupabase()
+  const clientId = crypto.randomUUID()
+  const path = `${roomId}/${userId}/${clientId}.${voiceExtension(blob.type)}`
+  const { error: uploadError } = await client.storage
+    .from('voice-notes')
+    // Strip codec params (audio/webm;codecs=opus) so the bucket's
+    // allowed-mime check sees the plain audio/webm type.
+    .upload(path, blob, { contentType: (blob.type || 'audio/webm').split(';')[0], upsert: false })
+  if (uploadError) throw new Error(uploadError.message)
+  const { data, error } = await client.rpc('send_voice_message', {
+    p_room_id: roomId,
+    p_audio_path: path,
+    p_duration_ms: Math.round(durationMs),
+    p_client_id: clientId,
+  })
+  if (error) {
+    await client.storage.from('voice-notes').remove([path]).catch(() => undefined)
+    throw new Error(error.message)
+  }
+  return data as ChatMessage
+}
+
+/** Short-lived signed URL for playing a voice note (bucket is private). */
+export async function getVoiceUrl(audioPath: string): Promise<string> {
+  const { data, error } = await requireSupabase()
+    .storage.from('voice-notes')
+    .createSignedUrl(audioPath, 3600)
+  if (error || !data?.signedUrl) throw new Error(error?.message ?? 'Could not load voice note.')
+  return data.signedUrl
 }
 
 export async function reportPartner(roomId: string, reason: string): Promise<void> {

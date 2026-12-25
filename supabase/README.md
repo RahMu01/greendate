@@ -37,6 +37,12 @@ frontend code or in this repository.
 - Phase 7: `20261218000006` friendship
 - Phase 8: `20261218000007` admin allowlist, sanctions, moderation log,
   retention cleanup, ban + link enforcement
+- `20261218000008` faculty reviews
+- `20261218000009` visit counter
+- Voice notes: `20261225000010_voice_notes.sql` (chat_messages kind/audio
+  columns, private `voice-notes` storage bucket + policies,
+  `send_voice_message` RPC, cleanup also removes voice files).
+  Apply via SQL Editor — applied date to be confirmed by owner.
 
 ## Make yourself admin (one time)
 

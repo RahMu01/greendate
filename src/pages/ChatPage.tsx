@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { Ban, Eye, Flag, LoaderCircle, Send, ShieldCheck, SkipForward, UserPlus, X } from 'lucide-react'
+import { Ban, Eye, Flag, LoaderCircle, Mic, Pause, Play, Send, ShieldCheck, SkipForward, Square, Trash2, UserPlus, X } from 'lucide-react'
 import Header from '../components/layout/Header'
+import VoiceNoteBubble from '../components/chat/VoiceNoteBubble'
 import { sfx } from '../lib/sfx'
 import MascotAvatar from '../components/common/MascotAvatar'
 import type { AnonymousSession } from '../services/auth'
@@ -12,6 +13,7 @@ import {
   fetchMessages,
   reportPartner,
   sendMessage,
+  sendVoiceMessage,
   subscribeRoom,
   type ChatMessage,
 } from '../services/chat'
@@ -24,6 +26,19 @@ type State =
 
 function timeLabel(iso: string): string {
   return new Date(iso).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+}
+
+const MAX_VOICE_MS = 60_000
+
+function elapsedLabel(ms: number): string {
+  const totalSeconds = Math.floor(ms / 1000)
+  return `${Math.floor(totalSeconds / 60)}:${String(totalSeconds % 60).padStart(2, '0')}`
+}
+
+interface VoicePreview {
+  blob: Blob
+  url: string
+  durationMs: number
 }
 
 export default function ChatPage() {
@@ -44,6 +59,18 @@ export default function ChatPage() {
   const typingRef = useRef<{ sendTyping: (t: boolean) => void; unsubscribe: () => void } | null>(null)
   const typingTimer = useRef<number | null>(null)
   const bottomRef = useRef<HTMLDivElement | null>(null)
+  const [recording, setRecording] = useState(false)
+  const [recordMs, setRecordMs] = useState(0)
+  const [preview, setPreview] = useState<VoicePreview | null>(null)
+  const [previewPlaying, setPreviewPlaying] = useState(false)
+  const [sendingVoice, setSendingVoice] = useState(false)
+  const recorderRef = useRef<MediaRecorder | null>(null)
+  const streamRef = useRef<MediaStream | null>(null)
+  const chunksRef = useRef<Blob[]>([])
+  const recordStartRef = useRef(0)
+  const recordTimerRef = useRef<number | null>(null)
+  const discardRef = useRef(false)
+  const previewAudioRef = useRef<HTMLAudioElement | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -241,6 +268,143 @@ export default function ChatPage() {
       setBusy(false)
     }
   }
+
+  function stopStream() {
+    streamRef.current?.getTracks().forEach((track) => track.stop())
+    streamRef.current = null
+    if (recordTimerRef.current) window.clearInterval(recordTimerRef.current)
+    recordTimerRef.current = null
+  }
+
+  function clearPreview() {
+    previewAudioRef.current?.pause()
+    previewAudioRef.current = null
+    setPreviewPlaying(false)
+    setPreview((prev) => {
+      if (prev) URL.revokeObjectURL(prev.url)
+      return null
+    })
+  }
+
+  function cancelRecording() {
+    discardRef.current = true
+    if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+      recorderRef.current.stop()
+    } else {
+      stopStream()
+      setRecording(false)
+    }
+  }
+
+  async function startRecording() {
+    if (ended || recording || preview) return
+    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
+      setNotice('Voice notes are not supported in this browser.')
+      return
+    }
+    let stream: MediaStream
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true })
+    } catch {
+      setNotice('Microphone permission was denied. Allow microphone access to send a voice note.')
+      return
+    }
+    const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'].find(
+      (type) => MediaRecorder.isTypeSupported(type),
+    )
+    const recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined)
+    streamRef.current = stream
+    recorderRef.current = recorder
+    chunksRef.current = []
+    discardRef.current = false
+    recorder.ondataavailable = (event) => {
+      if (event.data.size > 0) chunksRef.current.push(event.data)
+    }
+    recorder.onstop = () => {
+      const durationMs = Math.min(MAX_VOICE_MS, Date.now() - recordStartRef.current)
+      stopStream()
+      setRecording(false)
+      setRecordMs(0)
+      if (discardRef.current) return
+      if (durationMs < 500) {
+        setNotice('That was too short — hold on a moment longer and try again.')
+        return
+      }
+      const blob = new Blob(chunksRef.current, { type: recorder.mimeType || 'audio/webm' })
+      setPreview({ blob, url: URL.createObjectURL(blob), durationMs })
+    }
+    recordStartRef.current = Date.now()
+    setRecordMs(0)
+    setNotice(null)
+    recorder.start()
+    setRecording(true)
+    recordTimerRef.current = window.setInterval(() => {
+      const elapsed = Date.now() - recordStartRef.current
+      setRecordMs(Math.min(MAX_VOICE_MS, elapsed))
+      if (elapsed >= MAX_VOICE_MS && recorderRef.current?.state === 'recording') {
+        recorderRef.current.stop()
+      }
+    }, 200)
+  }
+
+  function stopRecording() {
+    if (recorderRef.current?.state === 'recording') recorderRef.current.stop()
+  }
+
+  function togglePreview() {
+    if (!preview) return
+    if (!previewAudioRef.current) {
+      const audio = new Audio(preview.url)
+      audio.addEventListener('ended', () => setPreviewPlaying(false))
+      previewAudioRef.current = audio
+    }
+    if (previewPlaying) {
+      previewAudioRef.current.pause()
+      setPreviewPlaying(false)
+    } else {
+      void previewAudioRef.current.play().then(
+        () => setPreviewPlaying(true),
+        () => setNotice('Could not play the preview.'),
+      )
+    }
+  }
+
+  async function sendVoice() {
+    if (!preview || ended || sendingVoice || state.kind !== 'ready') return
+    setSendingVoice(true)
+    setNotice(null)
+    try {
+      const message = await sendVoiceMessage(roomId, state.session.userId, preview.blob, preview.durationMs)
+      sfx.send()
+      setMessages((prev) => (prev.some((m) => m.id === message.id) ? prev : [...prev, message]))
+      clearPreview()
+    } catch (err) {
+      setNotice(err instanceof Error ? err.message : 'Voice note could not be sent.')
+    } finally {
+      setSendingVoice(false)
+    }
+  }
+
+  // Stop recording/preview if the room ends or the page unmounts.
+  useEffect(() => {
+    if (ended) {
+      cancelRecording()
+      clearPreview()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ended])
+
+  useEffect(() => {
+    return () => {
+      discardRef.current = true
+      if (recorderRef.current && recorderRef.current.state !== 'inactive') {
+        recorderRef.current.stop()
+      }
+      stopStream()
+      previewAudioRef.current?.pause()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   function onDraftChange(value: string) {
     setDraft(value.slice(0, 1000))
@@ -503,8 +667,12 @@ export default function ChatPage() {
                           : 'rounded-bl-md bg-card ring-1 ring-line'
                       }`}
                     >
-                      {/* Text only — never raw HTML, so scripts/links cannot inject. */}
-                      <p className="whitespace-pre-wrap break-words text-[15px]">{message.body}</p>
+                      {message.kind === 'voice' && message.audio_path ? (
+                        <VoiceNoteBubble message={message} mine={mine} />
+                      ) : (
+                        /* Text only — never raw HTML, so scripts/links cannot inject. */
+                        <p className="whitespace-pre-wrap break-words text-[15px]">{message.body}</p>
+                      )}
                       <p className={`mt-1 text-right text-[11px] ${mine ? 'text-white/70' : 'text-muted'}`}>
                         {timeLabel(message.created_at)}
                       </p>
@@ -539,36 +707,122 @@ export default function ChatPage() {
             )}
 
             <div className="sticky bottom-0 bg-surface pb-2 pt-2">
-              <div className="flex items-end gap-2">
-                <label className="sr-only" htmlFor="greendate-message">
-                  Message
-                </label>
-                <textarea
-                  id="greendate-message"
-                  value={draft}
-                  disabled={ended}
-                  rows={1}
-                  maxLength={1000}
-                  placeholder={ended ? 'Conversation ended' : 'Say hello…'}
-                  onChange={(e) => onDraftChange(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' && !e.shiftKey) {
-                      e.preventDefault()
-                      void send()
-                    }
-                  }}
-                  className="max-h-32 flex-1 resize-none rounded-3xl bg-card px-4 py-3 text-[15px] ring-1 ring-line outline-none placeholder:text-muted focus:ring-brand-emerald disabled:opacity-60"
-                />
-                <button
-                  type="button"
-                  onClick={() => void send()}
-                  disabled={ended || busy || draft.trim().length === 0}
-                  aria-label="Send message"
-                  className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest disabled:opacity-50"
-                >
-                  <Send className="h-5 w-5" aria-hidden />
-                </button>
-              </div>
+              {recording ? (
+                <>
+                  <div className="flex items-center gap-2 rounded-3xl bg-card px-3 py-2 ring-1 ring-line">
+                    <span className="ml-1 h-3 w-3 shrink-0 animate-pulse rounded-full bg-red-500" aria-hidden />
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
+                      Recording… {elapsedLabel(recordMs)} / 1:00
+                    </span>
+                    <button
+                      type="button"
+                      onClick={cancelRecording}
+                      aria-label="Cancel recording"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-red-400 ring-1 ring-line transition hover:ring-red-400"
+                    >
+                      <Trash2 className="h-5 w-5" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={stopRecording}
+                      aria-label="Stop recording"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest"
+                    >
+                      <Square className="h-5 w-5" aria-hidden />
+                    </button>
+                  </div>
+                  <p className="mt-1.5 text-center text-[11px] text-muted">
+                    Your voice can reveal who you are — the other person could record it.
+                  </p>
+                </>
+              ) : preview ? (
+                <>
+                  <div className="flex items-center gap-2 rounded-3xl bg-card px-3 py-2 ring-1 ring-line">
+                    <button
+                      type="button"
+                      onClick={togglePreview}
+                      aria-label={previewPlaying ? 'Pause preview' : 'Play preview'}
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest"
+                    >
+                      {previewPlaying ? (
+                        <Pause className="h-5 w-5" aria-hidden />
+                      ) : (
+                        <Play className="ml-0.5 h-5 w-5" aria-hidden />
+                      )}
+                    </button>
+                    <span className="min-w-0 flex-1 truncate text-[15px] font-semibold">
+                      Voice note · {elapsedLabel(preview.durationMs)}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={clearPreview}
+                      disabled={sendingVoice}
+                      aria-label="Discard voice note"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-red-400 ring-1 ring-line transition hover:ring-red-400 disabled:opacity-50"
+                    >
+                      <Trash2 className="h-5 w-5" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void sendVoice()}
+                      disabled={sendingVoice || ended}
+                      aria-label="Send voice note"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest disabled:opacity-50"
+                    >
+                      {sendingVoice ? (
+                        <LoaderCircle className="h-5 w-5 animate-spin" aria-hidden />
+                      ) : (
+                        <Send className="h-5 w-5" aria-hidden />
+                      )}
+                    </button>
+                  </div>
+                  <p className="mt-1.5 text-center text-[11px] text-muted">
+                    Your voice can reveal who you are — the other person could record it.
+                  </p>
+                </>
+              ) : (
+                <div className="flex items-end gap-2">
+                  <label className="sr-only" htmlFor="greendate-message">
+                    Message
+                  </label>
+                  <textarea
+                    id="greendate-message"
+                    value={draft}
+                    disabled={ended}
+                    rows={1}
+                    maxLength={1000}
+                    placeholder={ended ? 'Conversation ended' : 'Say hello…'}
+                    onChange={(e) => onDraftChange(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' && !e.shiftKey) {
+                        e.preventDefault()
+                        void send()
+                      }
+                    }}
+                    className="max-h-32 min-w-0 flex-1 resize-none rounded-3xl bg-card px-4 py-3 text-[15px] ring-1 ring-line outline-none placeholder:text-muted focus:ring-brand-emerald disabled:opacity-60"
+                  />
+                  {!ended && draft.trim().length === 0 ? (
+                    <button
+                      type="button"
+                      onClick={() => void startRecording()}
+                      aria-label="Record a voice note"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest"
+                    >
+                      <Mic className="h-5 w-5" aria-hidden />
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => void send()}
+                      disabled={ended || busy || draft.trim().length === 0}
+                      aria-label="Send message"
+                      className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-emerald text-white transition hover:bg-brand-forest disabled:opacity-50"
+                    >
+                      <Send className="h-5 w-5" aria-hidden />
+                    </button>
+                  )}
+                </div>
+              )}
               <div className="mt-3 flex flex-wrap justify-center gap-3">
                 <button
                   type="button"
