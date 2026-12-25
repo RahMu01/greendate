@@ -49,6 +49,8 @@ function play(notes: Array<[number, number, number]>, type: OscillatorType = 'si
   }
 }
 
+let waitingAudio: HTMLAudioElement | null = null
+
 export const sfx = {
   click: () => play([[660, 0, 0.09]], 'triangle', 0.05),
   pop: () => play([[440, 0, 0.08], [880, 0.05, 0.12]], 'sine', 0.07),
@@ -59,6 +61,8 @@ export const sfx = {
   error: () => play([[220, 0, 0.18], [185, 0.14, 0.22]], 'sawtooth', 0.04),
   typing: () => play([[990, 0, 0.05]], 'sine', 0.025),
   matchVoice: async () => {
+    waitingAudio?.pause()
+    waitingAudio = null
     if (!enabled) return
     try {
       const { MATCH_VOICE_MP3_BASE64 } = await import('./matchVoiceClip')
@@ -68,5 +72,21 @@ export const sfx = {
     } catch {
       sfx.match()
     }
+  },
+  waitingVoice: async () => {
+    if (!enabled || waitingAudio) return
+    try {
+      const { WAITING_VOICE_MP3_BASE64 } = await import('./matchVoiceClip')
+      waitingAudio = new Audio(`data:audio/mpeg;base64,${WAITING_VOICE_MP3_BASE64}`)
+      waitingAudio.volume = 0.9
+      waitingAudio.onended = () => { waitingAudio = null }
+      await waitingAudio.play()
+    } catch {
+      waitingAudio = null
+    }
+  },
+  stopWaitingVoice: () => {
+    waitingAudio?.pause()
+    waitingAudio = null
   },
 }

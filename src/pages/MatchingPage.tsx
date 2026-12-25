@@ -110,6 +110,20 @@ export default function MatchingPage() {
     return () => window.clearInterval(t)
   }, [state])
 
+  // Funny full voice while waiting when few people are online (once per search).
+  const waitingVoicePlayed = useRef(false)
+  useEffect(() => {
+    if (state.kind !== 'ready' || state.match.state !== 'waiting') {
+      waitingVoicePlayed.current = false
+      if (state.kind === 'ready' && state.match.state !== 'waiting') sfx.stopWaitingVoice()
+      return
+    }
+    if (waitSecs >= 10 && !waitingVoicePlayed.current && (online === null || online <= 3)) {
+      waitingVoicePlayed.current = true
+      void sfx.waitingVoice()
+    }
+  }, [state, waitSecs, online])
+
   async function act(fn: () => Promise<MatchStatus>, failMessage: string) {
     if (state.kind !== 'ready') return
     setBusy(true)
