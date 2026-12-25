@@ -5,6 +5,7 @@ import {
   CalendarDays,
   GraduationCap,
   Eye,
+  FileText,
   EyeOff,
   HeartHandshake,
   MessagesSquare,
@@ -15,7 +16,7 @@ import {
 } from 'lucide-react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
-import MascotArt from '../components/common/MascotArt'
+import FeatureBanners from '../components/common/FeatureBanners'
 import PlatformStatus from '../components/common/PlatformStatus'
 import StartChatButton from '../components/matching/StartChatButton'
 import { sfx } from '../lib/sfx'
@@ -27,7 +28,7 @@ const QUICK = [
   { icon: Bot, title: 'GreenBot', bn: 'কেউ না থাকলে বটের সাথে চ্যাট', href: '/bot', glow: 'hover:shadow-teal-400/25' },
   { icon: HeartHandshake, title: 'Friends', bn: 'তোমার কানেকশনগুলো', href: '/friends', glow: 'hover:shadow-rose-400/25' },
   { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', glow: 'hover:shadow-sky-400/25' },
-  { icon: ShieldCheck, title: 'Safety', bn: 'Report · Block · Safe', href: '/safety', glow: 'hover:shadow-violet-400/25' },
+  { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', glow: 'hover:shadow-emerald-400/25' },
   { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', glow: 'hover:shadow-emerald-400/25' },
   { icon: CalendarDays, title: 'Calendar 2027', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', glow: 'hover:shadow-blue-400/25' },
 ] as const
@@ -136,9 +137,7 @@ export default function LandingPage() {
               <PlatformStatus />
             </div>
           </div>
-          <div className="overflow-hidden rounded-[2rem] shadow-2xl ring-1 ring-line">
-            <MascotArt />
-          </div>
+          <FeatureBanners />
         </section>
 
 

@@ -43,7 +43,6 @@ export default function BottomNav() {
 
   return (
     <>
-      <div aria-hidden className="h-24 md:hidden" />
       {toast && (
         <div className="gd-pop-in fixed inset-x-4 bottom-28 z-50 mx-auto max-w-sm rounded-3xl bg-brand-deep p-4 text-center text-white shadow-2xl ring-1 ring-brand-emerald/50" role="alert">
           <Lock className="mx-auto h-6 w-6 text-brand-mint" aria-hidden />
