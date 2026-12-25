@@ -204,7 +204,7 @@ export default function Header() {
           document.body,
         )}
     </header>
-      <div aria-hidden className="h-16 shrink-0" />
+      <div aria-hidden className="h-[calc(4rem+env(safe-area-inset-top))] shrink-0" />
     </>
   )
 }

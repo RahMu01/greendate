@@ -96,7 +96,10 @@ export default function VoiceNoteBubble({
     }
   }
 
-  const label = progress > 0 ? formatDuration(progress * durationMs) : formatDuration(durationMs)
+  const label =
+    progress > 0
+      ? `${formatDuration(progress * durationMs)} / ${formatDuration(durationMs)}`
+      : formatDuration(durationMs)
 
   return (
     <div className="flex min-w-0 items-center gap-2.5">

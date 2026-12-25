@@ -487,7 +487,7 @@ export default function ChatPage() {
 
         {state.kind === 'ready' && (
           <>
-            <div className="sticky top-0 z-10 -mx-4 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
+            <div className="sticky top-[calc(4rem+env(safe-area-inset-top))] z-10 -mx-4 border-b border-line bg-surface/95 px-4 py-3 backdrop-blur">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
                 <MascotAvatar mascot={state.partner.mascot} />
                 <div className="min-w-[140px] flex-1">
@@ -697,7 +697,7 @@ export default function ChatPage() {
                   </Link>
                 </div>
               )}
-              <div ref={bottomRef} />
+              <div ref={bottomRef} className="h-2 scroll-mb-56" />
             </div>
 
             {notice && (
