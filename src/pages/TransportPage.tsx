@@ -1,13 +1,13 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Bus, ChevronDown, Clock, GraduationCap, Lock, MapPin, RotateCcw,
-  Search, Smartphone, Star, TriangleAlert,
+  Bus, ChevronDown, Clock, ExternalLink, GraduationCap, MapPin, Maximize2,
+  Radio, RotateCcw, Search, Smartphone, Star, TriangleAlert,
 } from 'lucide-react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
 import { sfx } from '../lib/sfx'
 import {
-  APP_LINK, ROUTES, SCHEDULE_LABEL,
+  APP_LINK, LIVE_TRACK_URL, ROUTES, SCHEDULE_LABEL,
   type TransportRoute, type Zone,
 } from '../data/transport'
 
@@ -54,7 +54,7 @@ export default function TransportPage() {
   const [zone, setZone] = useState<Zone | 'all'>('all')
   const [openId, setOpenId] = useState<string | null>(null)
   const [examSlot, setExamSlot] = useState<'morning' | 'afternoon' | null>(null)
-  const [lockedMsg, setLockedMsg] = useState<string | null>(null)
+  const [liveOpen, setLiveOpen] = useState(false)
   const [now, setNow] = useState(dhakaNow)
   const [myRoute, setMyRoute] = useState<string | null>(() => {
     try { return localStorage.getItem('greendate-my-route') } catch { return null }
@@ -88,6 +88,14 @@ export default function TransportPage() {
     sfx.success()
   }
 
+  const openLive = () => {
+    sfx.pop()
+    setLiveOpen(true)
+    requestAnimationFrame(() => {
+      document.getElementById('live-track')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    })
+  }
+
   const examAdvice = (r: TransportRoute): string => {
     if (examSlot === 'morning') {
       const first = r.to[0]
@@ -111,7 +119,7 @@ export default function TransportPage() {
             GUB <span className="text-brand-emerald">Transport</span> 🚌
           </h1>
           <p className="mx-auto mt-2 max-w-xl text-sm leading-relaxed text-muted">
-            Route, pickup time আর next bus — সব এক জায়গায়। 🔒 Premium Live Track শীঘ্রই আসছে।
+            Route, pickup time, next bus আর 📍 Live Track — সব এক জায়গায়।
           </p>
           <span className="mt-3 inline-block rounded-full bg-brand-deep px-3.5 py-1.5 text-xs font-extrabold text-brand-mint ring-1 ring-brand-emerald/40">
             {SCHEDULE_LABEL}
@@ -133,16 +141,11 @@ export default function TransportPage() {
                 className="rounded-full bg-white px-4 py-2 text-sm font-extrabold text-brand-deep transition active:scale-95">
                 Route দেখো
               </button>
-              <button type="button" onClick={() => { sfx.error(); setLockedMsg(lockedMsg === 'my' ? null : 'my') }}
+              <button type="button" onClick={openLive}
                 className="inline-flex items-center gap-1.5 rounded-full bg-brand-deep/60 px-4 py-2 text-sm font-extrabold text-white ring-1 ring-white/40 transition active:scale-95">
-                <Lock className="h-4 w-4" aria-hidden /> Premium Live Track
+                <Radio className="h-4 w-4" aria-hidden /> 📍 Live Track
               </button>
             </div>
-            {lockedMsg === 'my' && (
-              <p className="gd-fade-up mt-3 rounded-2xl bg-brand-deep/60 px-4 py-3 text-sm font-bold ring-1 ring-white/30">
-                🔒 Premium Live Track — শীঘ্রই আসছে / Coming soon। এখনো পুরোপুরি available না, তাই lock করা আছে। 😁
-              </p>
-            )}
           </section>
         )}
 
@@ -194,6 +197,52 @@ export default function TransportPage() {
                 ? 'সকালের exam হলে route-এর প্রথম bus ধরো। নিচে প্রতিটা card-এ তোমার bus দেখানো হচ্ছে 👇'
                 : 'দুপুরের exam হলে বেশিরভাগ route-এ 10:30 AM bus আছে। যেখানে নেই, card-এ লিখে দিয়েছি 👇'}
             </p>
+          )}
+        </section>
+
+
+        <section id="live-track" className="gd-border-flow mt-5 scroll-mt-24 overflow-hidden rounded-[1.75rem] bg-card ring-1 ring-line">
+          <div className="p-5 pb-4">
+            <h2 className="flex flex-wrap items-center gap-2 font-extrabold">
+              <span className="relative flex h-2.5 w-2.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-emerald-500" /></span>
+              📍 Live Bus Track
+              <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-500/30 dark:text-emerald-400">LIVE</span>
+            </h2>
+            <ol className="mt-2.5 space-y-1 text-sm font-semibold leading-relaxed text-muted">
+              <li>1️⃣ University ID/password দিয়ে <b className="text-ink">login</b> করো</li>
+              <li>2️⃣ <b className="text-ink">Monitor</b>-এ যাও</li>
+              <li>3️⃣ নিজের <b className="text-ink">bus select</b> করো — live map-এ দেখতে পাবে</li>
+            </ol>
+            <p className="mt-2.5 flex items-start gap-1.5 rounded-2xl bg-amber-400/15 px-3.5 py-2.5 text-[13px] font-bold leading-relaxed ring-1 ring-amber-400/30">
+              <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" aria-hidden />
+              শুধু Monitor দেখো — Command, Configure বা Profile-এ যেও না। Map slow খুললে একটু wait করো, অথবা fullscreen-এ খোলো।
+            </p>
+            <div className="mt-3.5 flex flex-wrap gap-2.5">
+              <button type="button" aria-expanded={liveOpen}
+                onClick={() => { sfx.pop(); setLiveOpen(!liveOpen) }}
+                className="inline-flex items-center gap-1.5 rounded-full bg-brand-emerald px-5 py-2.5 text-sm font-extrabold text-white shadow-md shadow-brand-emerald/30 transition active:scale-95">
+                <Radio className="h-4 w-4" aria-hidden /> {liveOpen ? 'Live Map বন্ধ করো' : '📍 Live Map খোলো'}
+              </button>
+              <a href={LIVE_TRACK_URL} target="_blank" rel="noreferrer" onClick={() => sfx.pop()}
+                className="inline-flex items-center gap-1.5 rounded-full bg-surface px-4 py-2.5 text-sm font-extrabold text-brand-emerald ring-1 ring-brand-emerald/40 transition active:scale-95">
+                <Maximize2 className="h-4 w-4" aria-hidden /> Fullscreen
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden />
+              </a>
+            </div>
+          </div>
+          {liveOpen && (
+            <div className="gd-fade-up border-t border-line">
+              <iframe
+                src={LIVE_TRACK_URL}
+                title="GUB Live Bus Track"
+                loading="lazy"
+                allow="fullscreen; geolocation"
+                className="block h-[70svh] min-h-[480px] w-full bg-white"
+              />
+              <p className="px-5 py-3 text-center text-xs font-semibold text-muted">
+                Login page/map আসতে সময় লাগতে পারে। না খুললে উপরের Fullscreen button ব্যবহার করো।
+              </p>
+            </div>
           )}
         </section>
 
@@ -256,17 +305,12 @@ export default function TransportPage() {
                       <MapPin className="h-4 w-4" aria-hidden /> Pickup {r.pickups.length}টি
                       <ChevronDown className={`h-4 w-4 transition-transform duration-300 ${open ? 'rotate-180' : ''}`} aria-hidden />
                     </button>
-                    <button type="button" onClick={() => { sfx.error(); setLockedMsg(lockedMsg === r.id ? null : r.id) }}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/15 px-3.5 py-2 text-sm font-extrabold text-amber-600 ring-1 ring-amber-400/40 transition active:scale-95 dark:text-amber-400">
-                      <Lock className="h-4 w-4" aria-hidden /> Premium Live
+                    <button type="button" onClick={openLive}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/15 px-3.5 py-2 text-sm font-extrabold text-emerald-700 ring-1 ring-emerald-500/40 transition active:scale-95 dark:text-emerald-400">
+                      <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" /></span>
+                      Live Track
                     </button>
                   </div>
-
-                  {lockedMsg === r.id && !open && (
-                    <p className="gd-fade-up mt-3 rounded-xl bg-amber-400/15 px-3 py-2 text-[13px] font-bold leading-snug ring-1 ring-amber-400/30">
-                      🔒 Premium Live Track — শীঘ্রই আসছে / Coming soon। এখনো পুরোপুরি available না। 😁
-                    </p>
-                  )}
                   {open && (
                     <div className="gd-fade-up mt-4 border-t border-line pt-4">
                       <ol className="relative ml-2 space-y-0 border-l-2 border-dashed border-brand-emerald/40">
@@ -285,23 +329,16 @@ export default function TransportPage() {
                       </ol>
                       {r.note && <p className="mt-3 break-words text-[13px] font-semibold leading-relaxed text-muted">ℹ️ {r.note}</p>}
 
-                      <div className="mt-4 rounded-2xl bg-amber-400/10 px-4 py-3.5 ring-1 ring-amber-400/30">
-                        <button type="button" onClick={() => { sfx.error(); setLockedMsg(lockedMsg === r.id ? null : r.id) }}
-                          className="flex w-full items-center gap-2 text-left active:scale-[0.99]">
-                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400/20 text-amber-600 dark:text-amber-400">
-                            <Lock className="h-4.5 h-5 w-5" aria-hidden />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-sm font-extrabold">🔒 Premium Live Track</span>
-                            <span className="block text-xs font-semibold text-muted">শীঘ্রই আসছে / Coming soon — এখনো পুরোপুরি available না</span>
-                          </span>
-                        </button>
-                        {lockedMsg === r.id && (
-                          <p className="gd-fade-up mt-2.5 text-[13px] font-bold leading-relaxed">
-                            😁 Live track এখন lock করা — পুরোপুরি ready হলে এখানেই খুলে যাবে। ততদিন schedule আর next bus দেখো, live দরকার হলে নিচের app ব্যবহার করো।
-                          </p>
-                        )}
-                      </div>
+                      <button type="button" onClick={openLive}
+                        className="mt-4 flex w-full items-center gap-2 rounded-2xl bg-emerald-500/10 px-4 py-3.5 text-left ring-1 ring-emerald-500/30 transition active:scale-[0.99]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
+                          <Radio className="h-5 w-5" aria-hidden />
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block text-sm font-extrabold">📍 Live Track খোলো</span>
+                          <span className="block text-xs font-semibold text-muted">Login করে Monitor-এ নিজের bus select করো</span>
+                        </span>
+                      </button>
                     </div>
                   )}
                 </div>
@@ -327,8 +364,7 @@ export default function TransportPage() {
             <Smartphone className="h-5 w-5 text-brand-emerald" aria-hidden /> Live Bus App
           </h2>
           <p className="mt-1.5 text-sm leading-relaxed text-muted">
-            🔒 <b>Premium Live Track</b> শীঘ্রই আসছে — এখনো পুরোপুরি available না বলে lock করা আছে।
-            ততদিন সবচেয়ে reliable live map university-র app-এই দেখো।
+            উপরে <b>Live Bus Track</b>-এ login করে live map দেখো। Phone-এ আরও সহজে দেখতে university-র app-ও ব্যবহার করতে পারো।
           </p>
           <div className="mt-3.5 flex flex-wrap gap-2.5">
             <a href={APP_LINK} target="_blank" rel="noreferrer" onClick={() => sfx.pop()}
