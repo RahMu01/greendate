@@ -30,7 +30,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM BA 11-9191",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85b87c578e8"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85b87c578e8064fb901dc8f2183ca08dbb7c130de64752af43373915d2439bcf981e2e2285cf7c8673d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM BA 11-9053"
@@ -470,11 +470,11 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-15-7715",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8531d7132e0"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8531d7132e02a49cdc1dc8f2183ca08dbb7c130de64752af430cb0b930d75dab35a531d4cde180740dd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-SA-11-0700",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8535122b9f2"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8535122b9f2124c61e1dc8f2183ca08dbb7c130de64752af43156552480291cb6b34dbc8167b59c2fcd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -593,19 +593,19 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-15-1713",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85ca45501e3"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85ca45501e3eaa91d61dc8f2183ca08dbb7c130de64752af43c65a8dba773b7767932913f9f30c31e2d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-13-0374",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854b86ce278"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854b86ce278b824bea1dc8f2183ca08dbb7c130de64752af4395ca280b5a6996f242a84204fda2d0a9d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-15-7608",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8509254dac5"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8509254dac516570631dc8f2183ca08dbb7c130de64752af435774b5061b4ebbfe50cca7c544ed13a7d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-SA-11-0736",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859b96acf87"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859b96acf87e4989bb1dc8f2183ca08dbb7c130de64752af43ce89f1358932d329bad20b7b2d36fb4fd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -662,7 +662,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-11-7202",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85054295b3a"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85054295b3af925dc01dc8f2183ca08dbb7c130de64752af431cf9ddac49b96ed303864d99c43280aad08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -721,19 +721,19 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-SA-11-0735",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85c35d6ea5e"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85c35d6ea5ed5e6c601dc8f2183ca08dbb7c130de64752af43719f06d9dfde071b932913f9f30c31e2d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-13-1124",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856be25e310"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856be25e31065042251dc8f2183ca08dbb7c130de64752af43b69192d62a25f340b4205695b11297bcd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-15-6494",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd852677df2aa"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd852677df2aaf8b29bc1dc8f2183ca08dbb7c130de64752af43aeb43df60ea9b3d234dbc8167b59c2fcd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-15-0478",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854bcdaf5b2"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854bcdaf5b28f5c5091dc8f2183ca08dbb7c130de64752af43ca14cdae6a831ecec8b5334b0e0cf6f2d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -804,27 +804,27 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-11-3868",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85d0a1e14d4"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85d0a1e14d49c35cb61dc8f2183ca08dbb7c130de64752af4313ebc8d444082c9d9c63612aadcf52e0d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-11-4200",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85815faaa55"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85815faaa550f51aae1dc8f2183ca08dbb7c130de64752af43648f819e3525826e4d01a01c59c27c47d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-12-0410",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856da896c69"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856da896c6973e2bb71dc8f2183ca08dbb7c130de64752af432daf52e288cc57fef0bd44f0a0137da0d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "BA-11-0036",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85f746cd007"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85f746cd007062ca351dc8f2183ca08dbb7c130de64752af432b21a969d7bd9fe3eb148d347f9c6d9cd08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-14-4215",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd857bda7405f"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd857bda7405faada0e31dc8f2183ca08dbb7c130de64752af4390fc15a6cd09d40dbd9c83f01241e458d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-SA-11-0699",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd850670a5485"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd850670a548534a47001dc8f2183ca08dbb7c130de64752af4376f29586ffdd06b5c9065fd126a83f6ed08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -865,7 +865,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-14-4066",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859efbe6b53"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859efbe6b5380601201dc8f2183ca08dbb7c130de64752af43eb2d78e574c221d05b6988553f3b9cc9d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -904,7 +904,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-SA-11-0737",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8539565c91c"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8539565c91c1a782611dc8f2183ca08dbb7c130de64752af43798a82ee5359fc00ee0d0294ae646520d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    },
    {
     "plate": "DM-BA-11-8030"
@@ -952,7 +952,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-13-0563",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8555d4f0f73"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8555d4f0f738a45ba41dc8f2183ca08dbb7c130de64752af43664b4589e7cf85ac41b85b3b588f9e47d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
@@ -1009,7 +1009,7 @@ export const ROUTES: TransportRoute[] = [
   "buses": [
    {
     "plate": "DM-BA-11-9275",
-    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859921983d9"
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859921983d92cd634f1dc8f2183ca08dbb7c130de64752af432c2802a29bbb7204cfe0e636b5168321d08e0460c5edd13a72a4679edb886dfad17acfc2f95b9c026f77dabbaa920b1fe7825c16b2eb2c49cbb2e6fc7c40341308a85169e56d6d7d8437f055afec7f5577990009ba1fbf3e8a1d8fa8a40e13ee85b7fd63ad4ad10d&googleMapRegion=&deviceName=&deviceIMEI=&deviceIcon=bus&userMapType=google_streets"
    }
   ],
   "pickups": [
