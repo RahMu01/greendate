@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { CalendarDays, Compass, Home, Lock, MessagesSquare, BookOpen } from 'lucide-react'
+import { Bus, Compass, Home, Lock, MessagesSquare, BookOpen } from 'lucide-react'
 import { sfx } from '../../lib/sfx'
 
 const TABS = [
@@ -8,7 +8,7 @@ const TABS = [
   { label: 'Explore', bn: 'এক্সপ্লোর', href: '/explore', icon: Compass, center: false },
   { label: 'Chat', bn: 'চ্যাট', href: '/matching', icon: MessagesSquare, center: true },
   { label: 'FacultyBook', bn: 'ফ্যাকাল্টিবুক', href: '/faculty-directory', icon: BookOpen, center: false },
-  { label: 'Calendar', bn: 'ক্যালেন্ডার', href: '/academic-calendar', icon: CalendarDays, center: false },
+  { label: 'Transport', bn: 'ট্রান্সপোর্ট', href: '/transport', icon: Bus, center: false },
 ] as const
 
 export function chatUnlocked() {

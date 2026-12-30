@@ -1,5 +1,6 @@
 import {
   BookOpen,
+  Bus,
   Bot,
   CalendarDays,
   Calculator,
@@ -17,6 +18,7 @@ import Footer from '../components/layout/Footer'
 import { sfx } from '../lib/sfx'
 
 const FEATURES = [
+  { icon: Bus, title: 'Transport', bn: 'বাসের route, time ও live bus', href: '/transport', grad: 'from-emerald-500 to-lime-400', hot: 'NEW' },
   { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', grad: 'from-emerald-600 to-green-400', hot: 'NEW' },
   { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', grad: 'from-green-500 to-emerald-400', hot: 'HOT' },
   { icon: CalendarDays, title: 'Academic Calendar', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', grad: 'from-sky-500 to-indigo-500', hot: 'HOT' },

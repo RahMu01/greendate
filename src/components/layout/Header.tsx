@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { Link, useLocation } from 'react-router-dom'
 import {
   Bot,
+  Bus,
   CalendarDays,
   GraduationCap,
   HeartHandshake,
@@ -35,6 +36,7 @@ const MENU = [
   {
     heading: 'Explore',
     items: [
+      { label: 'Transport', desc: 'বাসের route, time ও live bus', href: '/transport', icon: Bus },
       { label: 'Faculty Review', desc: '159 GUB teachers, anonymous stars', href: '/faculty-reviews', icon: GraduationCap },
       { label: 'Academic Calendar', desc: 'Classes, exams, holidays 2027', href: '/academic-calendar', icon: CalendarDays },
       { label: 'FacultyBook', desc: 'Select a name · room, desk, email', href: '/faculty-directory', icon: Users },

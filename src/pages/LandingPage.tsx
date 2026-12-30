@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Bus,
   BookOpen,
   Bot,
   CalendarDays,
@@ -30,7 +31,7 @@ const QUICK = [
   { icon: Eye, title: 'Reveal Identity', bn: 'ইচ্ছা হলে পরিচয় দাও', href: '/profile', glow: 'hover:shadow-sky-400/25' },
   { icon: FileText, title: 'CoverPage', bn: 'কভার পেজ বানাও, প্রিন্টে পাঠাও', href: '/cover-page', glow: 'hover:shadow-emerald-400/25' },
   { icon: BookOpen, title: 'FacultyBook', bn: 'রুম, ডেস্ক, ইমেইল', href: '/faculty-directory', glow: 'hover:shadow-emerald-400/25' },
-  { icon: CalendarDays, title: 'Calendar 2027', bn: 'পরীক্ষা ও ছুটির তারিখ', href: '/academic-calendar', glow: 'hover:shadow-blue-400/25' },
+  { icon: Bus, title: 'Transport', bn: 'বাসের route, time ও live bus', href: '/transport', glow: 'hover:shadow-emerald-400/25' },
 ] as const
 
 const STEPS = [
