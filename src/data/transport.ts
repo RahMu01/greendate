@@ -2,18 +2,16 @@
 // Source: official GUB Transport Drive folder (Fall Final 2026 schedule PDF).
 // Update this file only when a new schedule is published; the page reads from here.
 // Privacy: no driver phone numbers, no tracking IDs/passwords, no API keys.
-// South live links are stripped share URLs (deviceinfo token only).
+// Live tracking is locked (premium, coming soon) — no live links/tokens in this file.
 export type Zone = 'north' | 'south' | 'shuttle'
-export interface BusInfo { plate: string; live?: string }
+export interface BusInfo { plate: string }
 export interface Pickup { place: string; time: string }
 export interface TransportRoute {
   id: string; zone: Zone; name: string; via: string
   to: string[]; fromGub: string[]; buses: BusInfo[]; pickups: Pickup[]; note: string
 }
 export const SCHEDULE_LABEL = 'Fall Final 2026 · 29 Dec 2026 – 7 Jan 2027'
-export const LIVE_BASE = 'https://bgd.tracksolidpro.com/api/share?ver=2&method=trackDevice_abr&deviceinfo='
 export const APP_LINK = 'https://play.google.com/store/apps/details?id=com.jimi.tuqiang.tracksolid.obhaitrac'
-export const TRACKSOLID_WEB = 'https://tracksolid.com/mainFrame'
 export const ROUTES: TransportRoute[] = [
  {
   "id": "01",
@@ -469,12 +467,10 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-15-7715",
-    "live": "7ae7c62385f2067ffc15321f571efd8531d7132e02a49cdc1dc8f2183ca08dbb7c130de64752af434c716126c2b85a56a1df49406b1a719bd08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-15-7715"
    },
    {
-    "plate": "DM-SA-11-0700",
-    "live": "7ae7c62385f2067ffc15321f571efd8535122b9f2124c61e1dc8f2183ca08dbb7c130de64752af43ca76060f37759a752b5f01319983e14fd08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-SA-11-0700"
    }
   ],
   "pickups": [
@@ -592,20 +588,16 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-15-1713",
-    "live": "7ae7c62385f2067ffc15321f571efd85ca45501e3eaa91d61dc8f2183ca08dbb7c130de64752af4307e9084e6deb032a4e472e8bf1340e93d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-15-1713"
    },
    {
-    "plate": "DM-BA-13-0374",
-    "live": "7ae7c62385f2067ffc15321f571efd854b86ce278b824bea1dc8f2183ca08dbb7c130de64752af43f12a8b25bbef569b4d39f0fb6b5c1b4cd08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-13-0374"
    },
    {
-    "plate": "DM-BA-15-7608",
-    "live": "7ae7c62385f2067ffc15321f571efd8509254dac516570631dc8f2183ca08dbb7c130de64752af4326a28dce75da539d4d01a01c59c27c47d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-15-7608"
    },
    {
-    "plate": "DM-SA-11-0736",
-    "live": "7ae7c62385f2067ffc15321f571efd859b96acf87e4989bb1dc8f2183ca08dbb7c130de64752af4328e79119c9a400b4fd60f777302a3b05d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-SA-11-0736"
    }
   ],
   "pickups": [
@@ -661,8 +653,7 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-7202",
-    "live": "7ae7c62385f2067ffc15321f571efd85054295b3af925dc01dc8f2183ca08dbb7c130de64752af438024282441a9a108980ffb3ebc895838d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-11-7202"
    }
   ],
   "pickups": [
@@ -720,19 +711,16 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-SA-11-0735",
-    "live": "7ae7c62385f2067ffc15321f571efd85c35d6ea5ed5e6c601dc8f2183ca08dbb7c130de64752af437f742c110ec81ae5589f3a55b8d21575d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-SA-11-0735"
    },
    {
-    "plate": "DM-BA-13-1124",
-    "live": "7ae7c62385f2067ffc15321f571efd856be25e31065042251dc8f2183ca08dbb7c130de64752af43f01246b0aafcc8f442a84204fda2d0a9d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-13-1124"
    },
    {
     "plate": "DM-BA-15-6494"
    },
    {
-    "plate": "DM-BA-15-0478",
-    "live": "7ae7c62385f2067ffc15321f571efd854bcdaf5b28f5c5091dc8f2183ca08dbb7c130de64752af436188f21c1166513de264679abb5caf5ed08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-15-0478"
    }
   ],
   "pickups": [
@@ -802,28 +790,22 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-3868",
-    "live": "7ae7c62385f2067ffc15321f571efd85d0a1e14d49c35cb61dc8f2183ca08dbb7c130de64752af43735bb85fd99b14e04e472e8bf1340e93d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-11-3868"
    },
    {
-    "plate": "DM-BA-11-4200",
-    "live": "7ae7c62385f2067ffc15321f571efd85815faaa550f51aae1dc8f2183ca08dbb7c130de64752af43cba4c59e77fb2f97505f075c959929b6d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-11-4200"
    },
    {
-    "plate": "DM-BA-12-0410",
-    "live": "7ae7c62385f2067ffc15321f571efd856da896c6973e2bb71dc8f2183ca08dbb7c130de64752af43be73e7dc6d64822c5d10c7965ba9b5a5d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-12-0410"
    },
    {
-    "plate": "BA-11-0036",
-    "live": "7ae7c62385f2067ffc15321f571efd85f746cd007062ca351dc8f2183ca08dbb7c130de64752af43a2928327aac40a9c0d0a9b5d1e8c3735d08e0460c5edd13ae3e69384bc675234"
+    "plate": "BA-11-0036"
    },
    {
-    "plate": "DM-BA-14-4215",
-    "live": "7ae7c62385f2067ffc15321f571efd857bda7405faada0e31dc8f2183ca08dbb7c130de64752af43ee5088554e84c4ed9a628f074af87103d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-14-4215"
    },
    {
-    "plate": "DM-SA-11-0699",
-    "live": "7ae7c62385f2067ffc15321f571efd850670a548534a47001dc8f2183ca08dbb7c130de64752af43ffd7c7040fbee0e15b6988553f3b9cc9d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-SA-11-0699"
    }
   ],
   "pickups": [
@@ -863,8 +845,7 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-14-4066",
-    "live": "7ae7c62385f2067ffc15321f571efd859efbe6b5380601201dc8f2183ca08dbb7c130de64752af434debe8f2f3610996d9ba202f0a13640cd08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-14-4066"
    }
   ],
   "pickups": [
@@ -902,8 +883,7 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-SA-11-0737",
-    "live": "7ae7c62385f2067ffc15321f571efd8539565c91c1a782611dc8f2183ca08dbb7c130de64752af43cdb871de54c09005026b338d95b62d7dd08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-SA-11-0737"
    },
    {
     "plate": "DM-BA-11-8030"
@@ -950,8 +930,7 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-13-0563",
-    "live": "7ae7c62385f2067ffc15321f571efd8555d4f0f738a45ba41dc8f2183ca08dbb7c130de64752af43b0c18662cc682409505f075c959929b6d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-13-0563"
    }
   ],
   "pickups": [
@@ -1007,8 +986,7 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-9275",
-    "live": "7ae7c62385f2067ffc15321f571efd859921983d92cd634f1dc8f2183ca08dbb7c130de64752af43539fd7339677abc1cfe0e636b5168321d08e0460c5edd13ae3e69384bc675234"
+    "plate": "DM-BA-11-9275"
    }
   ],
   "pickups": [
