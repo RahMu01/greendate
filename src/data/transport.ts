@@ -2,7 +2,7 @@
 // Source: official GUB Transport Drive folder (Fall Final 2026 schedule PDF).
 // Update this file only when a new schedule is published; the page reads from here.
 // Privacy: no driver phone numbers, no tracking IDs/passwords, no API keys.
-// Live tracking: public student monitor embed + per-bus MonitorShare links
+// Live tracking: per-bus share links only
 // (8760h, device name/IMEI display off, generated 2026-12-30). No credentials.
 export type Zone = 'north' | 'south' | 'shuttle'
 export interface BusInfo { plate: string; liveUrl?: string }
@@ -12,8 +12,6 @@ export interface TransportRoute {
   to: string[]; fromGub: string[]; buses: BusInfo[]; pickups: Pickup[]; note: string
 }
 export const SCHEDULE_LABEL = 'Fall Final 2026 · 29 Dec 2026 – 7 Jan 2027'
-export const LIVE_TRACK_URL =
-  'https://bgd.tracksolidpro.com/resource/dev/index.html?t=249809#/monitorObject'
 export const APP_LINK = 'https://play.google.com/store/apps/details?id=com.jimi.tuqiang.tracksolid.obhaitrac'
 export const ROUTES: TransportRoute[] = [
  {
