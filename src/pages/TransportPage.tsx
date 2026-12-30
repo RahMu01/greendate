@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Bus, ChevronDown, Clock, ExternalLink, GraduationCap, MapPin,
-  Radio, RotateCcw, Search, Smartphone, Star, TriangleAlert,
+  Bus, ChevronDown, Clock, ExternalLink, GraduationCap, MapPin, Maximize2,
+  Radio, RotateCcw, Search, Smartphone, Star, TriangleAlert, X,
 } from 'lucide-react'
 import Header from '../components/layout/Header'
 import Footer from '../components/layout/Footer'
@@ -54,6 +54,8 @@ export default function TransportPage() {
   const [zone, setZone] = useState<Zone | 'all'>('all')
   const [openId, setOpenId] = useState<string | null>(null)
   const [examSlot, setExamSlot] = useState<'morning' | 'afternoon' | null>(null)
+  const [liveSel, setLiveSel] = useState<{ routeId: string; plate: string; url: string } | null>(null)
+  const [liveLoading, setLiveLoading] = useState(false)
   const [now, setNow] = useState(dhakaNow)
   const [myRoute, setMyRoute] = useState<string | null>(() => {
     try { return localStorage.getItem('greendate-my-route') } catch { return null }
@@ -90,6 +92,8 @@ export default function TransportPage() {
   const openRouteLive = (route: TransportRoute) => {
     sfx.pop()
     setOpenId(route.id)
+    const first = route.buses.find((b) => b.liveUrl)
+    if (first?.liveUrl) { setLiveLoading(true); setLiveSel({ routeId: route.id, plate: first.plate, url: first.liveUrl }) }
     requestAnimationFrame(() => {
       document.getElementById(`route-${route.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     })
@@ -287,18 +291,76 @@ export default function TransportPage() {
                       {r.buses.some((b) => b.liveUrl) && (
                         <div className="mt-4 rounded-2xl bg-emerald-500/10 px-4 py-3.5 ring-1 ring-emerald-500/30">
                           <p className="text-sm font-extrabold">📍 Bus Live দেখো <span className="font-bold text-emerald-700 dark:text-emerald-400">(login লাগবে না)</span></p>
+                          <p className="mt-1 text-xs font-semibold text-muted">Bus-এ tap করলেই এখানেই live map খুলবে 👇</p>
                           <div className="mt-2.5 flex flex-wrap gap-2">
-                            {r.buses.filter((b) => b.liveUrl).map((b) => (
-                              <a key={b.plate} href={b.liveUrl} target="_blank" rel="noreferrer" onClick={() => sfx.pop()}
-                                className="inline-flex max-w-full items-center gap-1.5 break-all rounded-full bg-brand-emerald px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-brand-emerald/30 transition active:scale-95">
-                                📍 Live · {b.plate}
-                                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
-                              </a>
-                            ))}
+                            {r.buses.filter((b) => b.liveUrl).map((b) => {
+                              const active = liveSel?.routeId === r.id && liveSel.plate === b.plate
+                              return (
+                                <button key={b.plate} type="button" aria-pressed={active}
+                                  onClick={() => { sfx.pop(); if (!active) setLiveLoading(true); setLiveSel(active ? null : { routeId: r.id, plate: b.plate, url: b.liveUrl! }) }}
+                                  className={`inline-flex max-w-full items-center gap-1.5 break-all rounded-full px-3.5 py-2 text-[13px] font-extrabold shadow-md transition active:scale-95 ${active ? 'bg-brand-deep text-brand-mint shadow-brand-deep/40 ring-2 ring-brand-emerald' : 'bg-brand-emerald text-white shadow-brand-emerald/30'}`}>
+                                  <span className="relative flex h-2 w-2 shrink-0"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
+                                  📍 {b.plate}
+                                </button>
+                              )
+                            })}
                           </div>
-                          <p className="mt-2.5 text-xs font-semibold leading-relaxed text-muted">
-                            Live page খুলতে একটু সময় লাগতে পারে। Map blank দেখালে Layers থেকে OpenStreetMap select করো।
-                          </p>
+
+                          {liveSel?.routeId === r.id && (
+                            <div className="gd-pop-in gd-border-flow mt-3.5 overflow-hidden rounded-[1.4rem] bg-card shadow-xl shadow-emerald-500/20 ring-1 ring-emerald-500/40">
+                              <div className="flex items-center justify-between gap-2 bg-brand-deep px-3.5 py-2.5 text-white">
+                                <p className="min-w-0 break-words text-[13px] font-extrabold leading-snug">
+                                  <span className="mb-1 inline-flex items-center gap-1.5 rounded-full bg-red-500 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-widest text-white shadow-md shadow-red-500/40">
+                                    <span className="relative flex h-1.5 w-1.5"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-80" /><span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" /></span>
+                                    Live
+                                  </span>
+                                  <span className="block">🚌 Route {r.id} · {r.name}</span>
+                                  <span className="block text-[11px] font-bold text-brand-mint">
+                                    📍 {liveSel.plate}{next ? ` · Next bus ${next.time}${next.tomorrow ? ' (কাল)' : ''}` : ''}
+                                  </span>
+                                </p>
+                                <div className="flex shrink-0 gap-1.5">
+                                  <a href={liveSel.url} target="_blank" rel="noreferrer" onClick={() => sfx.pop()}
+                                    aria-label="Open live map fullscreen in new tab"
+                                    className="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1.5 text-xs font-extrabold ring-1 ring-white/40 transition active:scale-95">
+                                    <Maximize2 className="h-3.5 w-3.5" aria-hidden /> Fullscreen
+                                  </a>
+                                  <button type="button" aria-label="Close live map" onClick={() => { sfx.click(); setLiveSel(null) }}
+                                    className="rounded-full bg-white/15 p-1.5 ring-1 ring-white/40 transition active:scale-90">
+                                    <X className="h-4 w-4" aria-hidden />
+                                  </button>
+                                </div>
+                              </div>
+                              <div className="relative h-[430px] overflow-hidden bg-slate-200 dark:bg-slate-800">
+                                <iframe key={liveSel.url} src={liveSel.url} title={`Live bus ${liveSel.plate}`}
+                                  onLoad={() => setTimeout(() => setLiveLoading(false), 2500)}
+                                  className="absolute left-0 top-0 h-[760px] w-full border-0" loading="lazy"
+                                  allow="fullscreen; geolocation" />
+                                {liveLoading && (
+                                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-gradient-to-br from-brand-deep/95 to-brand-forest/95 text-white">
+                                    <span className="gd-icon-pop flex h-14 w-14 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/30">
+                                      <Bus className="h-8 w-8 animate-bounce" aria-hidden />
+                                    </span>
+                                    <p className="text-sm font-extrabold">📍 Live map আসছে…</p>
+                                    <p className="px-6 text-center text-xs font-semibold text-emerald-100/90">{liveSel.plate} · একটু অপেক্ষা করো</p>
+                                    <span className="h-1.5 w-32 overflow-hidden rounded-full bg-white/20">
+                                      <span className="block h-full w-1/2 animate-pulse rounded-full bg-emerald-400" />
+                                    </span>
+                                  </div>
+                                )}
+                              </div>
+                              <ul className="space-y-1 px-3.5 py-3 text-xs font-semibold leading-relaxed text-muted">
+                                <li>🗺️ Layers থেকে <b>OpenStreetMap</b> বেছে নিলে পরিষ্কার map দেখাবে।</li>
+                                <li>🔍 Zoom ধরে রাখতে refresh <b>120s</b> করে নাও, নাহলে map bus-এর কাছে ফিরে যাবে।</li>
+                                <li>⛶ Fullscreen button-এ white panel সরে গিয়ে পুরো screen map আসবে।</li>
+                                <li>⏳ Live map খুলতে একটু সময় লাগতে পারে। না খুললে{' '}
+                                  <a href={liveSel.url} target="_blank" rel="noreferrer" className="font-extrabold text-brand-emerald underline">
+                                    বাইরে খুলো <ExternalLink className="inline h-3 w-3" aria-hidden />
+                                  </a>
+                                </li>
+                              </ul>
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
