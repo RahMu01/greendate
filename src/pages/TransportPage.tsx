@@ -329,14 +329,31 @@ export default function TransportPage() {
                       </ol>
                       {r.note && <p className="mt-3 break-words text-[13px] font-semibold leading-relaxed text-muted">ℹ️ {r.note}</p>}
 
+                      {r.buses.some((b) => b.liveUrl) && (
+                        <div className="mt-4 rounded-2xl bg-emerald-500/10 px-4 py-3.5 ring-1 ring-emerald-500/30">
+                          <p className="text-sm font-extrabold">📍 Bus Live দেখো <span className="font-bold text-emerald-700 dark:text-emerald-400">(login লাগবে না)</span></p>
+                          <div className="mt-2.5 flex flex-wrap gap-2">
+                            {r.buses.filter((b) => b.liveUrl).map((b) => (
+                              <a key={b.plate} href={b.liveUrl} target="_blank" rel="noreferrer" onClick={() => sfx.pop()}
+                                className="inline-flex max-w-full items-center gap-1.5 break-all rounded-full bg-brand-emerald px-3.5 py-2 text-[13px] font-extrabold text-white shadow-md shadow-brand-emerald/30 transition active:scale-95">
+                                📍 Live · {b.plate}
+                                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                              </a>
+                            ))}
+                          </div>
+                          <p className="mt-2.5 text-xs font-semibold leading-relaxed text-muted">
+                            Live page খুলতে একটু সময় লাগতে পারে। Map blank দেখালে Layers থেকে OpenStreetMap select করো।
+                          </p>
+                        </div>
+                      )}
                       <button type="button" onClick={openLive}
-                        className="mt-4 flex w-full items-center gap-2 rounded-2xl bg-emerald-500/10 px-4 py-3.5 text-left ring-1 ring-emerald-500/30 transition active:scale-[0.99]">
+                        className="mt-3 flex w-full items-center gap-2 rounded-2xl bg-surface px-4 py-3.5 text-left ring-1 ring-line transition active:scale-[0.99]">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-400">
                           <Radio className="h-5 w-5" aria-hidden />
                         </span>
                         <span className="min-w-0">
-                          <span className="block text-sm font-extrabold">📍 Live Track খোলো</span>
-                          <span className="block text-xs font-semibold text-muted">Login করে Monitor-এ নিজের bus select করো</span>
+                          <span className="block text-sm font-extrabold">📍 সব Bus Live Track</span>
+                          <span className="block text-xs font-semibold text-muted">Login করে Monitor-এ সব bus একসাথে দেখো</span>
                         </span>
                       </button>
                     </div>

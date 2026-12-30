@@ -2,9 +2,10 @@
 // Source: official GUB Transport Drive folder (Fall Final 2026 schedule PDF).
 // Update this file only when a new schedule is published; the page reads from here.
 // Privacy: no driver phone numbers, no tracking IDs/passwords, no API keys.
-// Live tracking: public student monitor link only — no credentials or share-link tokens.
+// Live tracking: public student monitor embed + per-bus MonitorShare links
+// (8760h, device name/IMEI display off, generated 2026-12-30). No credentials.
 export type Zone = 'north' | 'south' | 'shuttle'
-export interface BusInfo { plate: string }
+export interface BusInfo { plate: string; liveUrl?: string }
 export interface Pickup { place: string; time: string }
 export interface TransportRoute {
   id: string; zone: Zone; name: string; via: string
@@ -30,7 +31,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM BA 11-9191"
+    "plate": "DM BA 11-9191",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85b87c578e8"
    },
    {
     "plate": "DM BA 11-9053"
@@ -469,10 +471,12 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-15-7715"
+    "plate": "DM-BA-15-7715",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8531d7132e0"
    },
    {
-    "plate": "DM-SA-11-0700"
+    "plate": "DM-SA-11-0700",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8535122b9f2"
    }
   ],
   "pickups": [
@@ -590,16 +594,20 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-15-1713"
+    "plate": "DM-BA-15-1713",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85ca45501e3"
    },
    {
-    "plate": "DM-BA-13-0374"
+    "plate": "DM-BA-13-0374",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854b86ce278"
    },
    {
-    "plate": "DM-BA-15-7608"
+    "plate": "DM-BA-15-7608",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8509254dac5"
    },
    {
-    "plate": "DM-SA-11-0736"
+    "plate": "DM-SA-11-0736",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859b96acf87"
    }
   ],
   "pickups": [
@@ -655,7 +663,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-7202"
+    "plate": "DM-BA-11-7202",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85054295b3a"
    }
   ],
   "pickups": [
@@ -713,16 +722,20 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-SA-11-0735"
+    "plate": "DM-SA-11-0735",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85c35d6ea5e"
    },
    {
-    "plate": "DM-BA-13-1124"
+    "plate": "DM-BA-13-1124",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856be25e310"
    },
    {
-    "plate": "DM-BA-15-6494"
+    "plate": "DM-BA-15-6494",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd852677df2aa"
    },
    {
-    "plate": "DM-BA-15-0478"
+    "plate": "DM-BA-15-0478",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd854bcdaf5b2"
    }
   ],
   "pickups": [
@@ -792,22 +805,28 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-3868"
+    "plate": "DM-BA-11-3868",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85d0a1e14d4"
    },
    {
-    "plate": "DM-BA-11-4200"
+    "plate": "DM-BA-11-4200",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85815faaa55"
    },
    {
-    "plate": "DM-BA-12-0410"
+    "plate": "DM-BA-12-0410",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd856da896c69"
    },
    {
-    "plate": "BA-11-0036"
+    "plate": "BA-11-0036",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd85f746cd007"
    },
    {
-    "plate": "DM-BA-14-4215"
+    "plate": "DM-BA-14-4215",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd857bda7405f"
    },
    {
-    "plate": "DM-SA-11-0699"
+    "plate": "DM-SA-11-0699",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd850670a5485"
    }
   ],
   "pickups": [
@@ -847,7 +866,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-14-4066"
+    "plate": "DM-BA-14-4066",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859efbe6b53"
    }
   ],
   "pickups": [
@@ -885,7 +905,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-SA-11-0737"
+    "plate": "DM-SA-11-0737",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8539565c91c"
    },
    {
     "plate": "DM-BA-11-8030"
@@ -932,7 +953,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-13-0563"
+    "plate": "DM-BA-13-0563",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd8555d4f0f73"
    }
   ],
   "pickups": [
@@ -988,7 +1010,8 @@ export const ROUTES: TransportRoute[] = [
   ],
   "buses": [
    {
-    "plate": "DM-BA-11-9275"
+    "plate": "DM-BA-11-9275",
+    "liveUrl": "https://bgd.tracksolidpro.com/#/MonitorShare?lang=en&share=7ae7c62385f2067ffc15321f571efd859921983d9"
    }
   ],
   "pickups": [
